@@ -64,6 +64,7 @@
     <nav class="menu" id="menu" aria-label="Main">
       <a href="/">Home</a>
       <a href="/features/" class="active" aria-current="page">Features</a>
+      <a href="/dental/">Dental</a>
       <a href="/tour/">Video tour</a>
       <a href="/pricing/">Pricing</a>
       <a href="/about/">About us</a>
@@ -77,11 +78,27 @@
 </header>
 
 <main id="top">
-  <section class="page-head">
-    <div class="wrap"><h1>Everything your clinic or hospital needs</h1><p>Reception, billing, beds, discharge and reports in one simple system. Search a feature or browse them all.</p></div>
+  <section class="page-hero" aria-labelledby="ph-title">
+    <div class="wrap">
+      <div class="ph-copy">
+        <p class="kicker"><span class="pill-dot"></span>All features, in every plan</p>
+        <h1 id="ph-title">Everything your clinic or hospital <span>needs</span></h1>
+        <p class="lead">Reception, billing, lab tests, beds, discharge, staff and growth charts in one simple system. No extra modules to buy, and your staff learn it in an afternoon.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-sky btn-lg" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo</a>
+          <a class="btn btn-ghost btn-lg" href="#screens">See the real screens</a>
+        </div>
+      </div>
+      <div class="ph-mosaic" aria-hidden="true">
+        <img src="/img/dept-reception.webp" alt="" width="720" height="960">
+        <img src="/img/dept-lab.webp" alt="" width="720" height="960">
+        <img src="/img/dept-ipd.webp" alt="" width="720" height="960">
+        <img src="/img/dept-staff.webp" alt="" width="720" height="960">
+      </div>
+    </div>
   </section>
 
-  <section class="section tinted" id="features" aria-labelledby="features-title">
+  <section class="section" id="features" aria-labelledby="features-title">
     <div class="wrap">
       <div class="head">
         <div><h2 id="features-title">All features, in every plan</h2><p>No extra modules to buy. Your staff learn it in an afternoon.</p></div>
@@ -90,7 +107,7 @@
     </div>
   </section>
 
-  <section class="section" id="screens" aria-labelledby="screens-title">
+  <section class="section tinted" id="screens" aria-labelledby="screens-title">
     <div class="wrap">
       <div class="head">
         <div><h2 id="screens-title">See the real screens</h2><p>Taken from the demo system. Every patient name and amount is made up. Tap a picture to enlarge it.</p></div>
@@ -105,7 +122,7 @@
     <img id="viewerImg" alt="">
   </dialog>
 
-  <section class="section tinted" id="for" aria-labelledby="for-title">
+  <section class="section" id="for" aria-labelledby="for-title">
     <div class="wrap">
       <div class="head">
         <div><h2 id="for-title">Made for every kind of healthcare</h2><p>Every customer gets their own copy with their name, logo, doctors, prices and beds.</p></div>
@@ -125,7 +142,7 @@
     </div>
   </section>
 
-  <section class="section tinted" id="security" aria-labelledby="security-title">
+  <section class="section secure-band" id="security" aria-labelledby="security-title">
     <div class="wrap secure">
       <div>
         <h2 id="security-title">Your patients' data has one owner. <span>Your hospital.</span></h2>
