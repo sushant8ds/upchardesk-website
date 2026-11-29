@@ -24,7 +24,7 @@ const CONFIG = {
   numbers: [                           // only numbers you can prove
     { value: "1", label: "hospital live, in daily use" },
     { value: "2", label: "editions: hospital and dental" },
-    { value: "672", label: "automatic checks before every update" },
+    { value: "761", label: "automatic checks before every update" },
     { value: "100", label: "Google Lighthouse speed score" }
   ],
   team: [                              // photo: a file published with the page ("img/...") or a web address ("https://...")
@@ -46,7 +46,7 @@ const SCREENS = window.PAGE_SCREENS || [
   { cat: "Billing", title: "Bill tests with one click", text: "Quick buttons for common tests, your own price list, and cash, UPI or card.", img: "/img/06-billing.webp" },
   { cat: "Beds & IPD", title: "Every bed at a glance", text: "Live occupancy by ward, advances, operation schedule and bed changes.", img: "/img/08-ipd.webp" },
   { cat: "Discharge", title: "The final bill, worked out for you", text: "Bed days, doctor fees and tests, minus advances, with the balance shown.", img: "/img/10-ipd-bill.webp" },
-  { cat: "Owner's reports", title: "Know your collection without asking", text: "Cash, UPI and card, by OPD, tests and IPD, for any day, week or month.", img: "/img/12b-collection.webp" }
+  { cat: "Owner's analytics", title: "Watch your hospital grow", text: "Month-by-month charts of money collected, new patients, visits, admissions and the busiest hours.", img: "/img/13-analytics.webp" }
 ];
 
 const FEATURES = [
@@ -56,7 +56,7 @@ const FEATURES = [
   { icon: "i-flask", title: "Tests & procedures", text: "Investigations, procedures and services from your price list, on the patient's bill.", keys: "tests lab investigation procedure pathology xray price list" },
   { icon: "i-bed", title: "Beds & admissions", text: "Live occupancy by ward. Bed charges are counted by the day automatically.", keys: "beds bed management ipd admission admit ward occupancy ot operation" },
   { icon: "i-file", title: "Discharge & final bill", text: "Advances, charges and discount in one bill, plus a printed discharge summary.", keys: "discharge final bill summary advance discount ipd bill" },
-  { icon: "i-chart", title: "Collection reports", text: "Daily OPD, doctor revenue, bed occupancy and collection by payment mode.", keys: "reports collection daily revenue owner accounts income" },
+  { icon: "i-chart", title: "Reports & growth charts", text: "Daily collection by cash, UPI and card, plus bar, pie and heatmap charts of money, patients and visits, month by month.", keys: "reports collection daily revenue owner accounts income analytics charts graphs growth pie bar heatmap trend busy hours" },
   { icon: "i-users", title: "Staff & salaries", text: "Doctors with fees and registration details, employees and monthly salary tracking.", keys: "staff salaries salary employees doctors payroll" },
   { icon: "i-lock", title: "A login for each person", text: "Reception never sees revenue. Switch off a login the day someone leaves.", keys: "login logins password users roles access staff login security" },
   { icon: "i-shield", title: "ABHA & ABDM ready", text: "Records ABHA and patient consent, and prints your HFR and doctors' HPR IDs.", keys: "abha abdm hfr hpr consent government ayushman" },
