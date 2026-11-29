@@ -61,6 +61,7 @@
   .logo-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; color: #fff; }
   .logo-mark .icon { width: 18px; height: 18px; }
   .logo b { color: var(--sky); font-weight: 800; }
+  img.logo-mark { background: none; border-radius: 0; object-fit: contain; display: block; }
   .menu { display: flex; gap: 26px; height: 100%; }
   .menu a { color: var(--ink); font-weight: 600; font-size: 15px; display: flex; align-items: center; border-bottom: 3px solid transparent; padding-top: 3px; }
   .menu a:hover { border-bottom-color: var(--sky); color: var(--navy); }
