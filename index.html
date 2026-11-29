@@ -79,15 +79,30 @@
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero-split" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="kicker">Hospital &amp; clinic software · Made in collaboration with doctors · Lucknow based</p>
-      <h1 id="hero-title">Your hospital, run from <span>one simple screen</span></h1>
-      <p class="lead">OPD slips, billing, beds, discharge and daily collection. Set up for you, works on any computer or phone, at a price small hospitals can afford.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-sky btn-lg" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo</a>
-        <a class="btn btn-ghost btn-lg" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact us</a>
+      <div class="hero-copy">
+        <p class="kicker"><span class="pill-dot"></span>Hospital &amp; clinic software · Made with doctors</p>
+        <h1 id="hero-title">Your hospital, run from <span>one simple screen</span></h1>
+        <p class="lead">OPD slips, billing, beds, discharge and the day's collection, plus charts that show how you are growing. Set up for you, works on any computer or phone, at a price small hospitals can afford.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-sky btn-lg" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo</a>
+          <a class="btn btn-ghost btn-lg" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact us</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="icon"><use href="#i-check"/></svg>Running daily in a working hospital</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>A separate database for every hospital</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Set up and supported locally</li>
+        </ul>
       </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-browser"><div class="hv-bar"><i></i><i></i><i></i></div><img src="/img/13-analytics.webp" alt="" width="1600" height="1054"></div>
+        <div class="hv-phone"><img src="/img/18-phone.webp" alt="" width="780" height="1688"></div>
+        <div class="hv-badge hv-badge-a"><svg class="icon"><use href="#i-chart"/></svg><span><b>Growth charts</b>Money, patients and visits</span></div>
+        <div class="hv-badge hv-badge-b"><svg class="icon"><use href="#i-shield"/></svg><span><b>ABHA ready</b>Create or verify a patient's ABHA</span></div>
+      </div>
+    </div>
+    <div class="wrap hero-search">
       <form class="search" id="searchForm" role="search" aria-label="Find a feature">
         <label for="qType"><svg class="icon"><use href="#i-hospital"/></svg>
           <select id="qType" aria-label="I run a">
@@ -108,42 +123,43 @@
         <button class="chip" type="button" data-q="billing">Billing</button>
         <button class="chip" type="button" data-q="beds">Bed management</button>
         <button class="chip" type="button" data-q="discharge">Discharge bill</button>
-        <button class="chip" type="button" data-q="collection">Daily collection</button>
+        <button class="chip" type="button" data-q="analytics">Growth charts</button>
         <button class="chip" type="button" data-q="ABHA">ABHA / ABDM</button>
       </div>
       <p class="search-msg" id="searchMsg" aria-live="polite"></p>
-      <div class="made-for" aria-label="Made for">
-        <span><svg class="icon"><use href="#i-hospital"/></svg>Hospitals</span>
-        <span><svg class="icon"><use href="#i-bed"/></svg>Nursing homes</span>
-        <span><svg class="icon"><use href="#i-tooth"/></svg>Dental clinics</span>
-        <span><svg class="icon"><use href="#i-steth"/></svg>Clinics &amp; polyclinics</span>
-        <span><svg class="icon"><use href="#i-flask"/></svg>Diagnostic centres</span>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="editions-title">
+    <div class="wrap">
+      <div class="head">
+        <div><h2 id="editions-title">Two editions, one simple system</h2><p>Made for hospitals, nursing homes, dental clinics and polyclinics.</p></div>
+        <a class="btn btn-line" href="/tour/"><svg class="icon"><use href="#i-play"/></svg>Watch the video tour</a>
+      </div>
+      <div class="editions">
+        <a class="edition" href="/features/#for">
+          <div class="edition-pic" style="background:var(--t1)"><img src="/img/08-ipd.webp" alt="" width="1600" height="1054" loading="lazy" decoding="async"></div>
+          <div class="edition-body">
+            <span class="badge live">Live</span>
+            <h3>Hospital &amp; nursing home</h3>
+            <p>Reception, OPD slips, billing, lab tests, beds, operations, discharge and reports, from the front desk to the owner.</p>
+            <span class="dept-more">Explore the hospital edition <svg class="icon"><use href="#i-right"/></svg></span>
+          </div>
+        </a>
+        <a class="edition" href="/dental/">
+          <div class="edition-pic" style="background:var(--t3)"><img src="/img/d-today.webp" alt="" width="1600" height="1054" loading="lazy" decoding="async"></div>
+          <div class="edition-body">
+            <span class="badge pilot">Pilot</span>
+            <h3>Dental clinic</h3>
+            <p>Appointments on every chair, a tooth chart, treatment plans paid in instalments and the day's money.</p>
+            <span class="dept-more">Explore the dental edition <svg class="icon"><use href="#i-right"/></svg></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-bottom:24px" aria-label="Start here">
-    <div class="wrap tiles">
-      <a class="tile" href="/demo/">
-        <div class="tile-pic" style="background:var(--t1)"><img src="/img/02-dashboard.webp" alt="" width="1600" height="1054"></div>
-        <div class="tile-body"><h3>Live demo</h3><p>Click around yourself in a minute</p></div>
-      </a>
-      <a class="tile" href="/features/#for">
-        <div class="tile-pic" style="background:var(--t2)"><img src="/img/08-ipd.webp" alt="" width="1600" height="1054"></div>
-        <div class="tile-body"><h3>For hospitals <span class="badge live">Live</span></h3><p>From reception to discharge</p></div>
-      </a>
-      <a class="tile" href="/dental/">
-        <div class="tile-pic" style="background:var(--t3)"><svg class="big"><use href="#i-tooth"/></svg></div>
-        <div class="tile-body"><h3>For dental clinics <span class="badge pilot">Pilot</span></h3><p>Dental edition, now with our first clinic</p></div>
-      </a>
-      <a class="tile" id="tourTile" href="/tour/">
-        <div class="tile-pic" style="background:var(--t4)"><img src="/img/06-billing.webp" alt="" width="1600" height="1054"></div>
-        <div class="tile-body"><h3>Video tour</h3><p>Watch the software at work, step by step</p></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:40px" aria-labelledby="dept-title">
+  <section class="section tinted" aria-labelledby="dept-title">
     <div class="wrap">
       <div class="head">
         <div><h2 id="dept-title">Run every department from one place</h2><p>Each counter of your hospital gets its own simple screen. Tap one to see what it does.</p></div>
@@ -170,6 +186,27 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="spot-title">
+    <div class="wrap spotlight">
+      <div class="spot-copy">
+        <p class="eyebrow-sky">New · Owner's analytics</p>
+        <h2 id="spot-title">See your hospital grow, month by month</h2>
+        <p>The owner gets a page of clear charts made from the hospital's own records. No spreadsheets, no waiting for the accountant.</p>
+        <ul class="spot-list">
+          <li><svg class="icon"><use href="#i-rupee"/></svg><span><b>Money collected</b> each month, split into OPD, IPD and tests</span></li>
+          <li><svg class="icon"><use href="#i-users"/></svg><span><b>New patients and visits</b>, compared with the period before</span></li>
+          <li><svg class="icon"><use href="#i-bed"/></svg><span><b>Admissions, average stay</b> and beds in use</span></li>
+          <li><svg class="icon"><use href="#i-chart"/></svg><span><b>Busiest days and hours</b>, to plan doctors and staff</span></li>
+        </ul>
+        <a class="btn btn-sky" href="/demo/">See it in the live demo</a>
+      </div>
+      <figure class="spot-shot">
+        <img src="/img/13-analytics.webp" alt="The Analytics page: money collected each month, share by source, visits and payment modes" width="1600" height="1054" loading="lazy" decoding="async">
+        <figcaption>From the live demo. Every patient and amount is made up.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <div class="band" aria-labelledby="numbers-title">
     <div class="wrap">
       <div><h2 id="numbers-title">Honest numbers, growing every month</h2><p>We only show what we can prove. Updated as new hospitals and clinics join.</p></div>
@@ -177,7 +214,7 @@
     </div>
   </div>
 
-  <section class="section" aria-labelledby="why-title">
+  <section class="section tinted" aria-labelledby="why-title">
     <div class="wrap">
       <div class="head"><div><h2 id="why-title">Why doctors choose us</h2><p>Safe, secure, trusted, fast, affordable, and someone nearby to call.</p></div></div>
       <div class="why">
