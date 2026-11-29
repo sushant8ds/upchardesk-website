@@ -239,3 +239,19 @@ if ($("contactForm")) $("contactForm").addEventListener("submit", e => {
   if (!name || phone.length < 10) { err.classList.toggle("ok", false); err.textContent = "Please add your name and a 10-digit mobile number."; return; }
   sendWhatsApp(`Demo request for ${CONFIG.brand}\nName: ${name}\nMobile: ${phone}\nHospital/clinic: ${$("cPlace").value.trim() || "-"} (${$("cType").value})\n${$("cMsg").value.trim()}`, err);
 });
+
+// Home hero: the screenshot tilts a little towards the mouse (skipped for reduced motion and touch screens)
+if ($("heroVisual") && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+  const visual = $("heroVisual"), hero = visual.closest("section");
+  let frame = 0;
+  hero.addEventListener("mousemove", e => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      visual.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+      visual.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+    });
+  });
+  hero.addEventListener("mouseleave", () => { visual.style.setProperty("--ry", "0deg"); visual.style.setProperty("--rx", "0deg"); });
+}
