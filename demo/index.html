@@ -91,7 +91,7 @@
       </div>
       <div>
         <h2 id="demo-title">Try the live demo</h2>
-        <p class="sub">Log in as reception or as the owner and click around: register a patient, make a bill, admit someone. Every patient is made up and the demo starts fresh again, so nothing you do can break it.</p>
+        <p class="sub">Log in as reception or as the owner and click around: register a patient, make a bill, admit someone, then see the whole hospital in charts. Every patient is made up and the demo starts fresh again, so nothing you do can break it.</p>
         <div class="logins" aria-label="Demo logins">
           <div><span>Reception (Staff Login)</span><code>demo-staff</code></div>
           <div><span>Owner (Owner Login)</span><code>demo-owner</code></div>
@@ -116,16 +116,50 @@
     </div>
   </section>
 
-  <section class="section tinted" aria-labelledby="tour-teaser">
+  <section class="section tinted" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="head"><div><h2 id="try-title">Everything you can try in the demo</h2><p>The demo is the full software, with a year of made-up patients, bills and admissions.</p></div></div>
+      <div class="try-grid">
+        <div class="try-col">
+          <h3>As reception <code>demo-staff</code></h3>
+          <ul class="try-list">
+            <li><b>Register a patient:</b> new, follow-up or emergency. Choosing the doctor fills in the fee.</li>
+            <li><b>Print the slip:</b> with the hospital logo and a QR code; scan it to open the patient.</li>
+            <li><b>Make a bill:</b> one-click tests and procedures; cash, UPI or card, even split.</li>
+            <li><b>Admit a patient:</b> pick a free bed and take an advance.</li>
+            <li><b>Discharge:</b> the final bill works itself out, with a printed discharge summary.</li>
+            <li><b>ABHA:</b> link a patient's ABHA number (practice mode, nothing is sent to the government).</li>
+          </ul>
+        </div>
+        <div class="try-col">
+          <h3>As the owner <code>demo-owner</code></h3>
+          <ul class="try-list">
+            <li><b>Analytics:</b> bar, pie and heatmap charts of money, new patients, visits, admissions and busiest hours. Open <b>Owner &rarr; Analytics</b>.</li>
+            <li><b>Collection reports:</b> today, this week or any month, by cash, UPI and card.</li>
+            <li><b>Doctors and fees, beds and prices:</b> change them yourself.</li>
+            <li><b>Staff and salaries:</b> employees and monthly salary tracking.</li>
+            <li><b>Logins:</b> a separate login for each staff member.</li>
+            <li><b>Backup:</b> download a full copy of the data.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="try-shot">
+        <img src="/img/13-analytics.webp" alt="The Analytics page of the demo hospital: money collected each month, share by source, visits and payment modes" width="1600" height="1054" loading="lazy" decoding="async">
+        <figcaption>The new Analytics page in the demo. Every patient and amount is made up.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tour-teaser">
     <div class="wrap tour-teaser">
       <div><h2 id="tour-teaser">Prefer to watch first?</h2><p>Six short videos of the real software: reception, billing, beds, discharge, reports and the phone view.</p></div>
       <a class="btn btn-sky btn-lg" href="/tour/"><svg class="icon"><use href="#i-play"/></svg>Watch the video tour</a>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="dental-teaser">
+  <section class="section tinted" aria-labelledby="dental-teaser">
     <div class="wrap tour-teaser">
-      <div><h2 id="dental-teaser">Run a dental clinic?</h2><p>Try the dental edition: appointments, tooth chart, treatment plans and instalments.</p></div>
+      <div><h2 id="dental-teaser">Run a dental clinic?</h2><p>Try the dental edition: appointments, tooth chart, treatment plans, instalments and growth charts.</p></div>
       <div class="dental-ctas">
         <a class="btn btn-sky btn-lg" href="/dental/demo/">Try the dental demo</a>
         <a class="btn btn-line btn-lg" href="/dental/tour/"><svg class="icon"><use href="#i-play"/></svg>Dental video tour</a>
