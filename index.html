@@ -80,29 +80,34 @@
 
 <main id="top">
   <section class="hero hero-split" aria-labelledby="hero-title">
+    <div class="hero-fx" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <svg class="ecg" viewBox="0 0 1400 220" preserveAspectRatio="none"><path pathLength="1" d="M0 150 H360 L385 150 L402 110 L420 150 L440 150 L462 40 L488 205 L512 150 L560 150 L578 130 L598 150 H980 L1000 150 L1016 118 L1034 182 L1052 150 H1400"/></svg>
+    </div>
     <div class="wrap">
       <div class="hero-copy">
-        <p class="kicker"><span class="pill-dot"></span>Hospital &amp; clinic software · Made with doctors</p>
-        <h1 id="hero-title">Your hospital, run from <span>one simple screen</span></h1>
-        <p class="lead">OPD slips, billing, beds, discharge and the day's collection, plus charts that show how you are growing. Set up for you, works on any computer or phone, at a price small hospitals can afford.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-sky btn-lg" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo</a>
+        <p class="kicker rv" style="--d:0"><span class="pill-dot"></span>Hospital &amp; clinic software · Made with doctors</p>
+        <h1 id="hero-title" class="rv" style="--d:1">Your hospital, run from <span class="shine">one simple screen</span></h1>
+        <p class="lead rv" style="--d:2">OPD slips, billing, beds, discharge and the day's collection, plus charts that show how you are growing. Set up for you, works on any computer or phone, at a price small hospitals can afford.</p>
+        <div class="hero-ctas rv" style="--d:3">
+          <a class="btn btn-sky btn-lg btn-shine" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo</a>
           <a class="btn btn-ghost btn-lg" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact us</a>
         </div>
-        <ul class="hero-points">
+        <ul class="hero-points rv" style="--d:4">
           <li><svg class="icon"><use href="#i-check"/></svg>Running daily in a working hospital</li>
           <li><svg class="icon"><use href="#i-check"/></svg>A separate database for every hospital</li>
           <li><svg class="icon"><use href="#i-check"/></svg>Set up and supported locally</li>
         </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual" id="heroVisual" aria-hidden="true">
         <div class="hv-browser"><div class="hv-bar"><i></i><i></i><i></i></div><img src="/img/13-analytics.webp" alt="" width="1600" height="1054"></div>
         <div class="hv-phone"><img src="/img/18-phone.webp" alt="" width="780" height="1688"></div>
-        <div class="hv-badge hv-badge-a"><svg class="icon"><use href="#i-chart"/></svg><span><b>Growth charts</b>Money, patients and visits</span></div>
+        <div class="hv-badge hv-badge-a"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span><span><b>Growth charts</b>Money, patients and visits</span></div>
+        <div class="hv-badge hv-badge-c"><svg class="icon"><use href="#i-qr"/></svg><span><b>Slip printed</b>With a private QR code</span></div>
         <div class="hv-badge hv-badge-b"><svg class="icon"><use href="#i-shield"/></svg><span><b>ABHA ready</b>Create or verify a patient's ABHA</span></div>
       </div>
     </div>
-    <div class="wrap hero-search">
+    <div class="wrap hero-search rv" style="--d:5">
       <form class="search" id="searchForm" role="search" aria-label="Find a feature">
         <label for="qType"><svg class="icon"><use href="#i-hospital"/></svg>
           <select id="qType" aria-label="I run a">
