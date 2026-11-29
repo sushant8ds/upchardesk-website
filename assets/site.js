@@ -160,8 +160,8 @@ if ($("tourLink")) { $("tourLink").href = CONFIG.tourUrl; $("tourLink").removeAt
 if ($("teamList")) {
 $("teamList").innerHTML = CONFIG.team.map(m => `
   <article class="member">
-    <div class="photo">${m.photo && /^(https:\/\/|\/img\/)/.test(m.photo) ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">` : `<svg class="icon" role="img" aria-label="Photo to be added"><use href="#i-person"/></svg>`}</div>
-    <div class="member-body"><h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div>${m.qual ? `<div class="qual">${esc(m.qual)}</div>` : ""}<p>${esc(m.about)}</p></div>
+    <div class="photo">${m.photo && /^(https:\/\/|\/img\/)/.test(m.photo) ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">` : `<svg class="icon" role="img" aria-label="Photo to be added"><use href="#i-person"/></svg>`}<div class="photo-cap"><h3>${esc(m.name)}</h3><div class="role">${esc(m.role)}</div></div></div>
+    <div class="member-body">${m.qual ? `<div class="qual">${esc(m.qual)}</div>` : ""}<p>${esc(m.about)}</p></div>
   </article>`).join("");
 }
 
