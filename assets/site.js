@@ -184,13 +184,15 @@ $("contactList").innerHTML = contacts.map(c => `
   <div class="citem"><span class="cicon"><svg class="icon"><use href="#${c.icon}"/></svg></span><div><b>${esc(c.label)}</b>
   ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.value)}</a>` : `<span>${esc(c.value)}</span>`}
   ${c.copy ? `<button type="button" class="copy" data-copy="${esc(c.value)}">Copy</button>` : ""}</div></div>`).join("");
+}
+
+// Copy buttons (contact details, demo logins)
 document.addEventListener("click", async e => {
   const btn = e.target.closest("[data-copy]"); if (!btn) return;
   try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
   catch { const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); btn.textContent = "Selected"; }
   setTimeout(() => (btn.textContent = "Copy"), 1500);
 });
-}
 
 // Company details: only real ones
 if ($("companyDetails")) {
