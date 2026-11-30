@@ -78,30 +78,47 @@
 </header>
 
 <main id="top">
-  <section class="page-head">
-    <div class="wrap"><h1>Try the live demo</h1><p>Every patient in the demo is made up, so click anything you like.</p></div>
+  <section class="page-hero" aria-labelledby="ph-title">
+    <div class="hero-fx" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <svg class="ecg" viewBox="0 0 1400 220" preserveAspectRatio="none"><path pathLength="1" d="M0 150 H360 L385 150 L402 110 L420 150 L440 150 L462 40 L488 205 L512 150 L560 150 L578 130 L598 150 H980 L1000 150 L1016 118 L1034 182 L1052 150 H1400"/></svg>
+    </div>
+    <div class="wrap">
+      <div class="ph-copy">
+        <p class="kicker rv" style="--d:0"><span class="pill-dot"></span>Live demo · Every patient is made up</p>
+        <h1 id="ph-title" class="rv" style="--d:1">Try the real software, <span class="shine">right now</span></h1>
+        <p class="lead rv" style="--d:2">Log in as reception or as the owner and click around: register a patient, make a bill, admit someone, then see the whole hospital in charts. It starts fresh every night, so nothing you do can break it.</p>
+        <ul class="hero-points rv" style="--d:3">
+          <li><svg class="icon"><use href="#i-check"/></svg>The full software, with a year of made-up records</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Works on a computer or a phone</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>No sign-up needed</li>
+        </ul>
+      </div>
+      <div class="ph-side">
+        <div class="glass creds-card" aria-label="Demo logins">
+          <h3>Demo logins</h3>
+          <div class="row"><span>Reception (Staff Login)</span><span><code>demo-staff</code><button class="copy" type="button" data-copy="demo-staff">Copy</button></span></div>
+          <div class="row"><span>Owner (Owner Login)</span><span><code>demo-owner</code><button class="copy" type="button" data-copy="demo-owner">Copy</button></span></div>
+          <div class="row"><span>Password for both</span><span><code>Demo@2026</code><button class="copy" type="button" data-copy="Demo@2026">Copy</button></span></div>
+          <a class="btn btn-sky btn-lg btn-shine" id="demoLink" href="/demo/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Open the live demo</a>
+          <p class="pending" id="demoPending" hidden>The live demo link is being set up. Get it on WhatsApp below.</p>
+          <p class="pending">The first visit after a quiet spell can take up to a minute to open.</p>
+        </div>
+        <div class="hv-badge hv-badge-a"><svg class="icon"><use href="#i-hospital"/></svg><span><b>Demo Hospital</b>Made-up patients only</span></div>
+      </div>
+    </div>
   </section>
 
-  <section class="section" id="demo" aria-labelledby="demo-title">
-    <div class="wrap getapp">
-      <div class="mock" aria-hidden="true">
-        <div class="laptop"><img src="/img/02-dashboard.webp" alt="" width="1600" height="1054"></div>
-        <div class="laptop-base"></div>
-        <div class="phone"><img src="/img/18-phone.webp" alt=""></div>
-      </div>
-      <div>
-        <h2 id="demo-title">Try the live demo</h2>
-        <p class="sub">Log in as reception or as the owner and click around: register a patient, make a bill, admit someone, then see the whole hospital in charts. Every patient is made up and the demo starts fresh again, so nothing you do can break it.</p>
-        <div class="logins" aria-label="Demo logins">
-          <div><span>Reception (Staff Login)</span><code>demo-staff</code></div>
-          <div><span>Owner (Owner Login)</span><code>demo-owner</code></div>
-          <div><span>Password for both</span><code>Demo@2026</code></div>
+  <section class="section" aria-labelledby="link-title">
+    <div class="wrap">
+      <div class="getlink">
+        <div>
+          <h2 id="link-title">Want to try it later, or on your phone?</h2>
+          <p>Get the demo link and logins on WhatsApp. Or watch the six-chapter video tour first.</p>
+          <div class="demo-actions" style="margin-top:14px">
+            <a class="btn btn-line" id="tourLink" href="/tour/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Video tour</a>
+          </div>
         </div>
-        <div class="demo-actions">
-          <a class="btn btn-sky" id="demoLink" href="/demo/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Open the live demo</a>
-          <a class="btn btn-line" id="tourLink" href="/features/#screens" target="_blank" rel="noopener">Video tour</a>
-        </div>
-        <p class="pending" id="demoPending" hidden style="margin-top:10px">The live demo link is being set up. Get it on WhatsApp below.</p>
         <form class="sendlink" id="linkForm" novalidate>
           <b>Get the demo link on WhatsApp</b>
           <div class="phone-row">
@@ -111,7 +128,6 @@
           </div>
           <div class="err" id="lError" role="alert"></div>
         </form>
-        <p class="pending">The first visit after a quiet spell can take up to a minute to open.</p>
       </div>
     </div>
   </section>
@@ -145,24 +161,18 @@
       </div>
       <figure class="try-shot">
         <img src="/img/13-analytics.webp" alt="The Analytics page of the demo hospital: money collected each month, share by source, visits and payment modes" width="1600" height="1054" loading="lazy" decoding="async">
-        <figcaption>The new Analytics page in the demo. Every patient and amount is made up.</figcaption>
+        <figcaption>The Analytics page in the demo. Every patient and amount is made up.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="tour-teaser">
-    <div class="wrap tour-teaser">
-      <div><h2 id="tour-teaser">Prefer to watch first?</h2><p>Six short videos of the real software: reception, billing, beds, discharge, reports and the phone view.</p></div>
-      <a class="btn btn-sky btn-lg" href="/tour/"><svg class="icon"><use href="#i-play"/></svg>Watch the video tour</a>
-    </div>
-  </section>
-
-  <section class="section tinted" aria-labelledby="dental-teaser">
-    <div class="wrap tour-teaser">
-      <div><h2 id="dental-teaser">Run a dental clinic?</h2><p>Try the dental edition: appointments, tooth chart, treatment plans, instalments and growth charts.</p></div>
-      <div class="dental-ctas">
-        <a class="btn btn-sky btn-lg" href="/dental/demo/">Try the dental demo</a>
-        <a class="btn btn-line btn-lg" href="/dental/tour/"><svg class="icon"><use href="#i-play"/></svg>Dental video tour</a>
+  <section class="section" aria-labelledby="editions-title">
+    <div class="wrap">
+      <div class="head"><div><h2 id="editions-title">Prefer to watch, or run a dental clinic?</h2></div></div>
+      <div class="values">
+        <div class="value"><span class="vicon" style="background:var(--t1)"><svg class="icon"><use href="#i-play"/></svg></span><h3>Hospital video tour</h3><p>Six short videos of the real software: reception, billing, beds, discharge, reports and the phone view.</p><a class="link-caps" href="/tour/">Watch the tour</a></div>
+        <div class="value"><span class="vicon" style="background:var(--t2)"><svg class="icon"><use href="#i-tooth"/></svg></span><h3>Dental demo</h3><p>Appointments, tooth chart, treatment plans, instalments and growth charts, with made-up patients.</p><a class="link-caps" href="/dental/demo/">Try the dental demo</a></div>
+        <div class="value"><span class="vicon" style="background:var(--t3)"><svg class="icon"><use href="#i-chat"/></svg></span><h3>Free demo at your place</h3><p>We show it to you and your staff, with your doctors and prices, and answer every question.</p><a class="link-caps" href="/contact/">Book a free demo</a></div>
       </div>
     </div>
   </section>

@@ -78,8 +78,33 @@
 </header>
 
 <main id="top">
-  <section class="page-head">
-    <div class="wrap"><h1>Contact us</h1><p>Call or message us on WhatsApp, or leave your number and we will call you back.</p></div>
+  <section class="page-hero" aria-labelledby="ph-title">
+    <div class="hero-fx" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span>
+    </div>
+    <div class="wrap">
+      <div class="ph-copy">
+        <p class="kicker rv" style="--d:0"><span class="pill-dot"></span>Free demo at your hospital</p>
+        <h1 id="ph-title" class="rv" style="--d:1">Let's talk about <span class="shine">your hospital</span></h1>
+        <p class="lead rv" style="--d:2">Message us on WhatsApp or leave your number. We will show you the software on your own phone, answer every question, and tell you what setting it up would take.</p>
+        <div class="hero-ctas rv" style="--d:3">
+          <a class="btn btn-sky btn-lg btn-shine" href="#contact-form"><svg class="icon"><use href="#i-phone"/></svg>Request a call back</a>
+          <a class="btn btn-ghost btn-lg" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo first</a>
+        </div>
+      </div>
+      <div class="ph-side">
+        <div class="glass contact-card">
+          <div class="wa"><svg class="icon"><use href="#i-chat"/></svg><span><b>Message us on WhatsApp</b>The quickest way to reach us</span></div>
+          <div class="rows">
+            <div><svg class="icon"><use href="#i-check"/></svg>Free demo, no obligation</div>
+            <div><svg class="icon"><use href="#i-check"/></svg>Hindi or English, as you like</div>
+            <div><svg class="icon"><use href="#i-check"/></svg>Set up and supported by us</div>
+          </div>
+          <a class="btn btn-sky btn-lg" data-whatsapp="Hello, I would like a demo of your hospital software." href="#contact-form"><svg class="icon"><use href="#i-chat"/></svg>Open WhatsApp</a>
+        </div>
+        <div class="hv-badge hv-badge-a"><svg class="icon"><use href="#i-hospital"/></svg><span><b>Hospitals and clinics</b>Nursing homes, dental, OPD</span></div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="contact" aria-labelledby="contact-title">
@@ -90,7 +115,7 @@
         <div class="contact-list" id="contactList"></div>
       </div>
       <form class="panel" id="contactForm" novalidate>
-        <h3>Request a call back</h3>
+        <h3 id="contact-form">Request a call back</h3>
         <div class="row2">
           <label for="cName">Your name<input class="field" id="cName" autocomplete="name" required></label>
           <label for="cPhone">Mobile number<input class="field" id="cPhone" type="tel" inputmode="numeric" autocomplete="tel" required></label>
@@ -104,6 +129,17 @@
         <button class="btn btn-sky" type="submit" style="justify-self:start"><svg class="icon"><use href="#i-chat"/></svg>Send on WhatsApp</button>
         <p class="note">Opens WhatsApp with your details filled in. Nothing is stored on this page.</p>
       </form>
+    </div>
+  </section>
+
+  <section class="section tinted" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="head"><div><h2 id="next-title">What happens after you message us</h2><p>No pressure and no payment until the software is running the way you want.</p></div></div>
+      <div class="values">
+        <div class="value"><span class="vicon num" style="background:var(--t1)">1</span><h3>We talk</h3><p>A short call about your hospital: how many doctors and beds, and how you bill today.</p></div>
+        <div class="value"><span class="vicon num" style="background:var(--t2)">2</span><h3>You see it working</h3><p>We show you the software with your kind of patients, on your phone or at your hospital.</p></div>
+        <div class="value"><span class="vicon num" style="background:var(--t3)">3</span><h3>We set it up</h3><p>Your name, logo, doctors, prices and beds, then training for your staff. <a href="/pricing/">See how we work</a>.</p></div>
+      </div>
     </div>
   </section>
 </main>

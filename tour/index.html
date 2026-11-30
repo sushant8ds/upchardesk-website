@@ -74,11 +74,23 @@
   .logo-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; color: #fff; }
   .logo-mark .icon { width: 18px; height: 18px; }
   img.logo-mark { background: none; border-radius: 0; object-fit: contain; display: block; }
-  .crumb { color: var(--muted); font-weight: 600; font-size: 14px; padding-left: 16px; border-left: 1px solid var(--line); }
+  .top .wrap { gap: 28px; height: 68px; }
+  .logo { font-size: 22px; }
+  .menu { display: flex; gap: 26px; height: 100%; }
+  .menu a { color: var(--ink); font-weight: 600; font-size: 15px; display: flex; align-items: center; border-bottom: 3px solid transparent; padding-top: 3px; }
+  .menu a:hover, .menu a.active { border-bottom-color: var(--sky); color: var(--navy); }
   .top-right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
   .top .btn { padding: 8px 14px; font-size: 14px; }
-  @media (max-width: 720px) { .crumb { display: none; } .top .btn { padding: 7px 10px; font-size: 13px; } }
-  @media (max-width: 420px) { .top .btn-sky { padding-inline: 10px; } }
+  .top .btn .icon { width: 17px; height: 17px; }
+  .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; color: var(--ink); cursor: pointer; }
+  @media (max-width: 880px) {
+    .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; height: auto; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); padding: 6px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+    .menu.open { display: flex; }
+    .menu a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .menu-btn { display: block; }
+  }
+  @media (max-width: 720px) { .top .btn { padding: 7px 10px; font-size: 13px; } .top .long { display: none; } .top .wrap { gap: 14px; } }
+  @media (max-width: 420px) { .top .btn-sky { padding-inline: 10px; } .top .btn .icon { display: none; } }
 
   /* Stage */
   .stage { background: radial-gradient(1200px 500px at 85% -10%, rgba(20,178,230,.22), transparent 60%), linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--on-navy); overflow: hidden; }
@@ -194,8 +206,21 @@
   .pending { color: var(--on-navy-muted); font-size: 14px; margin-top: 12px; }
   @media (max-width: 860px) { .try { grid-template-columns: 1fr; padding: 26px 20px; } }
 
-  footer { border-top: 1px solid var(--line); }
-  footer .wrap { padding-block: 22px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+  footer.site { background: var(--navy-2); color: var(--on-navy); }
+  footer.site .cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; padding-block: 48px 32px; }
+  footer.site h4 { font-size: 16px; font-weight: 800; margin: 0 0 14px; }
+  footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+  footer.site li, footer.site a, footer.site dd, footer.site dt { color: var(--on-navy-muted); font-size: 14px; }
+  footer.site a:hover { color: var(--on-navy); }
+  footer.site dl { margin: 0; display: grid; gap: 2px; }
+  footer.site dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .8; margin-top: 8px; }
+  footer.site dt:first-child { margin-top: 0; }
+  footer.site dd { margin: 0; color: var(--on-navy); }
+  .foot-base { border-top: 1px solid rgba(255,255,255,.14); padding-block: 22px 26px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+  .foot-base .logo { color: var(--on-navy); }
+  .foot-base p { color: var(--on-navy-muted); font-size: 13px; margin: 0; }
+  @media (max-width: 960px) { footer.site .cols { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { footer.site .cols { grid-template-columns: 1fr 1fr; } }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -213,6 +238,7 @@
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z M14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM17 5h2.5v14H17z" fill="currentColor"/></symbol>
@@ -222,12 +248,20 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" id="homeLink" href="#top" aria-label="Company website"><img class="logo-mark" src="/img/tenvura-symbol.svg" alt="" width="30" height="30"><span data-brand-split>Tenvura</span></a>
-    <span class="crumb">Product tour</span>
+    <a class="logo" id="homeLink" href="/" aria-label="Home"><img class="logo-mark" src="/img/tenvura-symbol.svg" alt="" width="30" height="30"><span data-brand-split>Tenvura</span></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="/dental/">Dental</a>
+      <a href="/tour/" class="active" aria-current="page">Video tour</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/about/">About us</a>
+    </nav>
     <div class="top-right">
-      <a class="btn btn-line" href="/demo/">Live Demo</a>
-      <a class="btn btn-sky" id="topCta" href="/contact/">Contact Us</a>
+      <a class="btn btn-line" href="/demo/"><svg class="icon"><use href="#i-play"/></svg><span class="long">Live </span>Demo</a>
+      <a class="btn btn-sky" id="topCta" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact<span class="long"> Us</span></a>
     </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
@@ -311,10 +345,17 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>&copy; <span id="year"></span> <span data-brand>Tenvura</span> · Hospital &amp; clinic software. Made in collaboration with doctors · Lucknow.</span>
-    <span>Every patient name and amount in these videos is made up. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+<footer class="site">
+  <div class="wrap cols">
+    <div><h4 data-brand>Tenvura</h4><ul><li><a href="/about/">About us</a></li><li><a href="/about/#feedback">Feedback</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/features/#security">Security</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
+    <div><h4>For hospitals</h4><ul><li><a href="/features/#features">OPD &amp; billing</a></li><li><a href="/features/#features">Beds &amp; IPD</a></li><li><a href="/features/#features">Discharge bill</a></li><li><a href="/features/#features">Reports</a></li></ul></div>
+    <div><h4>For clinics</h4><ul><li><a href="/features/#for">Dental clinics</a></li><li><a href="/features/#for">Multi-speciality</a></li><li><a href="/features/#for">Single-doctor</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><h4>Try it</h4><ul><li><a href="/demo/">Live demo</a></li><li><a href="/features/#screens">Screens</a></li><li><a href="/contact/">Book free demo</a></li><li><a href="/features/#features">All features</a></li></ul></div>
+    <div><h4>Company</h4><dl><dt>Name</dt><dd data-brand>Tenvura</dd><dt>Type</dt><dd>Proprietorship (Udyam registered)</dd><dt>Udyam</dt><dd>UDYAM-UP-47-0066203</dd></dl></div>
+  </div>
+  <div class="wrap foot-base">
+    <span class="logo"><img class="logo-mark" src="/img/tenvura-symbol-white.svg" alt="" width="30" height="30"><span data-brand>Tenvura</span></span>
+    <p>&copy; <span id="year"></span> <span data-brand>Tenvura</span> · Hospital &amp; clinic software · Lucknow. Every patient name and amount in these videos is made up.</p>
   </div>
 </footer>
 
@@ -350,6 +391,9 @@ for (const el of document.querySelectorAll("[data-brand]")) el.textContent = CON
 const split = CONFIG.logoParts ? [null, ...CONFIG.logoParts] : CONFIG.brand.includes(" ") ? CONFIG.brand.match(/^(\S+ )(.+)$/) : CONFIG.brand.match(/^(.+?)([A-Z][a-z]+)$/);
 document.querySelector("[data-brand-split]").innerHTML = split ? `${esc(split[1])}<b>${esc(split[2])}</b>` : esc(CONFIG.brand);
 $("year").textContent = new Date().getFullYear();
+const menuBtn = $("menuBtn"), menu = $("menu");
+menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", String(menu.classList.toggle("open"))));
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 if (CONFIG.websiteUrl) $("homeLink").href = CONFIG.websiteUrl;
 
 // Chapters list and journey
