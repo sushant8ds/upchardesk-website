@@ -24,7 +24,7 @@ const CONFIG = {
   numbers: [                           // only numbers you can prove
     { value: "1", label: "hospital live, in daily use" },
     { value: "2", label: "editions: hospital and dental" },
-    { value: "761", label: "automatic checks before every update" },
+    { value: "800+", label: "automatic checks before every update" },
     { value: "100", label: "Google Lighthouse speed score" }
   ],
   team: [                              // photo: a file published with the page ("img/...") or a web address ("https://...")
