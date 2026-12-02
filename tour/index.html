@@ -90,7 +90,7 @@
     .menu-btn { display: block; }
   }
   @media (max-width: 720px) { .top .btn { padding: 7px 10px; font-size: 13px; } .top .long { display: none; } .top .wrap { gap: 14px; } }
-  @media (max-width: 420px) { .top .btn-sky { padding-inline: 10px; } .top .btn .icon { display: none; } }
+  @media (max-width: 420px) { .top .wrap { gap: 8px; } .top-right { gap: 6px; } .logo { font-size: 18px; gap: 6px; } .logo-mark { width: 24px; height: 24px; } .top .btn-sky { padding-inline: 10px; } .top .btn .icon { display: none; } }
 
   /* Stage */
   .stage { background: radial-gradient(1200px 500px at 85% -10%, rgba(20,178,230,.22), transparent 60%), linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--on-navy); overflow: hidden; }
@@ -252,12 +252,13 @@
     <nav class="menu" id="menu" aria-label="Main">
       <a href="/">Home</a>
       <a href="/features/">Features</a>
-      <a href="/dental/">Dental</a>
+      <a href="/solutions/">Solutions</a>
       <a href="/tour/" class="active" aria-current="page">Video tour</a>
       <a href="/pricing/">Pricing</a>
       <a href="/about/">About us</a>
     </nav>
     <div class="top-right">
+      <button class="lang-btn" id="langBtn" type="button" lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</button>
       <a class="btn btn-line" href="/demo/"><svg class="icon"><use href="#i-play"/></svg><span class="long">Live </span>Demo</a>
       <a class="btn btn-sky" id="topCta" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact<span class="long"> Us</span></a>
     </div>
@@ -349,7 +350,7 @@
   <div class="wrap cols">
     <div><h4 data-brand>Tenvura</h4><ul><li><a href="/about/">About us</a></li><li><a href="/about/#feedback">Feedback</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/features/#security">Security</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
     <div><h4>For hospitals</h4><ul><li><a href="/features/#features">OPD &amp; billing</a></li><li><a href="/features/#features">Beds &amp; IPD</a></li><li><a href="/features/#features">Discharge bill</a></li><li><a href="/features/#features">Reports</a></li></ul></div>
-    <div><h4>For clinics</h4><ul><li><a href="/features/#for">Dental clinics</a></li><li><a href="/features/#for">Multi-speciality</a></li><li><a href="/features/#for">Single-doctor</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><h4>For clinics</h4><ul><li><a href="/solutions/#clinic">Clinics</a></li><li><a href="/solutions/#dental">Dental clinics</a></li><li><a href="/solutions/#hospital">Hospitals</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
     <div><h4>Try it</h4><ul><li><a href="/demo/">Live demo</a></li><li><a href="/features/#screens">Screens</a></li><li><a href="/contact/">Book free demo</a></li><li><a href="/features/#features">All features</a></li></ul></div>
     <div><h4>Company</h4><dl><dt>Name</dt><dd data-brand>Tenvura</dd><dt>Type</dt><dd>Proprietorship (Udyam registered)</dd><dt>Udyam</dt><dd>UDYAM-UP-47-0066203</dd></dl></div>
   </div>
@@ -505,5 +506,6 @@ document.addEventListener("click", async e => {
   setTimeout(() => (b.textContent = "Copy"), 1500);
 });
 </script>
+<script src="/assets/i18n.js"></script>
 </body>
 </html>

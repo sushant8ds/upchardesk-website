@@ -64,12 +64,13 @@
     <nav class="menu" id="menu" aria-label="Main">
       <a href="/">Home</a>
       <a href="/features/" class="active" aria-current="page">Features</a>
-      <a href="/dental/">Dental</a>
+      <a href="/solutions/">Solutions</a>
       <a href="/tour/">Video tour</a>
       <a href="/pricing/">Pricing</a>
       <a href="/about/">About us</a>
     </nav>
     <div class="top-right">
+      <button class="lang-btn" id="langBtn" type="button" lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</button>
       <a class="btn btn-line" href="/demo/"><svg class="icon"><use href="#i-play"/></svg><span class="long">Live </span>Demo</a>
       <a class="btn btn-sky" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact<span class="long"> Us</span></a>
     </div>
@@ -81,9 +82,9 @@
   <section class="page-hero" aria-labelledby="ph-title">
     <div class="wrap">
       <div class="ph-copy">
-        <p class="kicker"><span class="pill-dot"></span>All features, in every plan</p>
+        <p class="kicker"><span class="pill-dot"></span>Base plan + add-ons</p>
         <h1 id="ph-title">Everything your clinic or hospital <span>needs</span></h1>
-        <p class="lead">Reception, billing, lab tests, beds, discharge, staff and growth charts in one simple system. No extra modules to buy, and your staff learn it in an afternoon.</p>
+        <p class="lead">Reception, billing, lab tests, beds, discharge, staff and growth charts in one simple system. Start with the base plan, add only what your place needs, and your staff learn it in an afternoon.</p>
         <div class="hero-ctas">
           <a class="btn btn-sky btn-lg" href="/demo/"><svg class="icon"><use href="#i-play"/></svg>Try the live demo</a>
           <a class="btn btn-ghost btn-lg" href="#screens">See the real screens</a>
@@ -101,7 +102,7 @@
   <section class="section" id="features" aria-labelledby="features-title">
     <div class="wrap">
       <div class="head">
-        <div><h2 id="features-title">All features, in every plan</h2><p>No extra modules to buy. Your staff learn it in an afternoon.</p></div>
+        <div><h2 id="features-title">What the software does</h2><p>Everything without a tag is in the base plan. Items marked <span class="badge">Add-on</span> are added for a small monthly price. <a href="/pricing/#addons">See prices</a></p></div>
       </div>
       <div class="features" id="featureGrid"></div>
     </div>
@@ -133,7 +134,7 @@
           <article class="card"><div class="card-pic" style="background:var(--t1)"><span class="badge live">Live</span><svg class="icon"><use href="#i-hospital"/></svg></div><div class="card-body"><h3>Hospitals</h3><p>Busy OPD? Slips in seconds, beds and the final bill worked out for you.</p></div></article>
           <article class="card"><div class="card-pic" style="background:var(--t5)"><span class="badge live">Live</span><svg class="icon"><use href="#i-baby"/></svg></div><div class="card-body"><h3>Nursing &amp; maternity homes</h3><p>Admissions, advances, operation schedule and discharge summary.</p></div></article>
           <article class="card"><div class="card-pic" style="background:var(--t2)"><span class="badge live">Live</span><svg class="icon"><use href="#i-users"/></svg></div><div class="card-body"><h3>Multi-speciality clinics</h3><p>Many doctors, each with their own fees, and doctor-wise revenue.</p></div></article>
-          <article class="card"><div class="card-pic" style="background:var(--t3)"><span class="badge pilot">Pilot</span><svg class="icon"><use href="#i-tooth"/></svg></div><div class="card-body"><h3>Dental clinics</h3><p>Tooth chart, treatment plans and instalments. <a href="/dental/">See the dental edition</a></p></div></article>
+          <article class="card"><div class="card-pic" style="background:var(--t3)"><span class="badge pilot">Pilot</span><svg class="icon"><use href="#i-tooth"/></svg></div><div class="card-body"><h3>Dental clinics</h3><p>Tooth chart, treatment plans and instalments. <a href="/solutions/#dental">See the dental setup</a></p></div></article>
           <article class="card"><div class="card-pic" style="background:var(--t6)"><span class="badge live">Live</span><svg class="icon"><use href="#i-steth"/></svg></div><div class="card-body"><h3>Single-doctor clinics</h3><p>Registration, slip with QR code, tests from your price list.</p></div></article>
           <article class="card"><div class="card-pic" style="background:var(--t4)"><svg class="icon"><use href="#i-chat"/></svg></div><div class="card-body"><h3>Diagnostic centres</h3><p>Test registration, billing and reports. <a href="/contact/">Tell us what your centre needs.</a></p></div></article>
         </div>
@@ -170,7 +171,7 @@
   <div class="wrap cols">
     <div><h4 data-brand>Tenvura</h4><ul><li><a href="/about/">About us</a></li><li><a href="/about/#feedback">Feedback</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/features/#security">Security</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
     <div><h4>For hospitals</h4><ul><li><a href="/features/#features">OPD &amp; billing</a></li><li><a href="/features/#features">Beds &amp; IPD</a></li><li><a href="/features/#features">Discharge bill</a></li><li><a href="/features/#features">Reports</a></li></ul></div>
-    <div><h4>For clinics</h4><ul><li><a href="/features/#for">Dental clinics</a></li><li><a href="/features/#for">Multi-speciality</a></li><li><a href="/features/#for">Single-doctor</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><h4>For clinics</h4><ul><li><a href="/solutions/#clinic">Clinics</a></li><li><a href="/solutions/#dental">Dental clinics</a></li><li><a href="/solutions/#hospital">Hospitals</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
     <div><h4>Try it</h4><ul><li><a href="/demo/">Live demo</a></li><li><a href="/features/#screens">Screens</a></li><li><a href="/contact/">Book free demo</a></li><li><a href="/features/#features">All features</a></li></ul></div>
     <div><h4>Company</h4><dl id="companyDetails"></dl></div>
   </div>
@@ -181,5 +182,6 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/i18n.js"></script>
 </body>
 </html>

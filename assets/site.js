@@ -54,14 +54,18 @@ const FEATURES = [
   { icon: "i-qr", title: "Slips with QR code", text: "Print or WhatsApp the slip. Scan its QR at the desk to open the patient's record.", keys: "slip prescription qr print whatsapp opd slip" },
   { icon: "i-card", title: "Billing in seconds", text: "One-click buttons for common tests, your own price list, and cash, UPI or card, even split.", keys: "billing bill payment cash upi card counter invoice" },
   { icon: "i-flask", title: "Tests & procedures", text: "Investigations, procedures and services from your price list, on the patient's bill.", keys: "tests lab investigation procedure pathology xray price list" },
-  { icon: "i-bed", title: "Beds & admissions", text: "Live occupancy by ward. Bed charges are counted by the day automatically.", keys: "beds bed management ipd admission admit ward occupancy ot operation" },
-  { icon: "i-file", title: "Discharge & final bill", text: "Advances, charges and discount in one bill, plus a printed discharge summary.", keys: "discharge final bill summary advance discount ipd bill" },
+  { icon: "i-bed", addon: true, title: "Beds & admissions", text: "Live occupancy by ward. Bed charges are counted by the day automatically.", keys: "beds bed management ipd admission admit ward occupancy ot operation" },
+  { icon: "i-file", addon: true, title: "Discharge & final bill", text: "Advances, charges and discount in one bill, plus a printed discharge summary.", keys: "discharge final bill summary advance discount ipd bill" },
   { icon: "i-chart", title: "Reports & growth charts", text: "Daily collection by cash, UPI and card, plus bar, pie and heatmap charts of money, patients and visits, month by month.", keys: "reports collection daily revenue owner accounts income analytics charts graphs growth pie bar heatmap trend busy hours" },
   { icon: "i-users", title: "Staff & salaries", text: "Doctors with fees and registration details, employees and monthly salary tracking.", keys: "staff salaries salary employees doctors payroll" },
   { icon: "i-lock", title: "A login for each person", text: "Reception never sees revenue. Switch off a login the day someone leaves.", keys: "login logins password users roles access staff login security" },
   { icon: "i-shield", title: "ABHA & ABDM ready", text: "Records ABHA and patient consent, and prints your HFR and doctors' HPR IDs.", keys: "abha abdm hfr hpr consent government ayushman" },
   { icon: "i-rupee", title: "Change your own prices", text: "The owner edits the price list and beds, confirmed with their password.", keys: "prices price list rates edit change fees" },
-  { icon: "i-db", title: "Your data, always", text: "Nightly encrypted backup, and download a full copy of your data any time.", keys: "backup data download export copy" }
+  { icon: "i-db", title: "Your data, always", text: "Nightly encrypted backup, and download a full copy of your data any time.", keys: "backup data download export copy" },
+  { icon: "i-tooth", title: "Dental tools", text: "For dental clinics: chairs, tooth chart, treatment plans and instalments.", keys: "dental dentist tooth teeth chart chair treatment plan instalment" },
+  { icon: "i-chat", addon: true, title: "WhatsApp messages", text: "Report-ready messages and follow-up reminders, in Hindi or English, from your own WhatsApp.", keys: "whatsapp message reminder follow-up followup report ready sms" },
+  { icon: "i-shield", addon: true, title: "Insurance & TPA desk", text: "Cashless and reimbursement claims, PM-JAY included, tracked step by step.", keys: "insurance tpa cashless claim pmjay ayushman reimbursement" },
+  { icon: "i-phone", title: "Any computer or phone", text: "Opens in the browser. No server to buy and nothing to install.", keys: "phone mobile computer tablet browser install server" }
 ];
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -89,7 +93,7 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
 
 // Features
 if ($("searchForm") || $("featureGrid")) {
-if ($("featureGrid")) $("featureGrid").innerHTML = FEATURES.map((f, i) => `<div class="feature" data-i="${i}"><span class="ficon"><svg class="icon"><use href="#${f.icon}"/></svg></span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("");
+if ($("featureGrid")) $("featureGrid").innerHTML = FEATURES.map((f, i) => `<div class="feature" data-i="${i}"><span class="ficon"><svg class="icon"><use href="#${f.icon}"/></svg></span><h3>${esc(f.title)}${f.addon ? ' <span class="badge">Add-on</span>' : ""}</h3><p>${esc(f.text)}</p></div>`).join("");
 const featureEls = [...document.querySelectorAll(".feature")];
 
 function findFeatures(query) {
@@ -256,4 +260,39 @@ if ($("heroVisual") && matchMedia("(hover: hover) and (prefers-reduced-motion: n
     });
   });
   hero.addEventListener("mouseleave", () => { visual.style.setProperty("--ry", "0deg"); visual.style.setProperty("--rx", "0deg"); });
+}
+
+// Solutions: Clinic / Dental / Hospital tabs (#clinic, #dental, #hospital open a tab directly)
+if (document.querySelector(".sol-tabs")) {
+  const tabs = [...document.querySelectorAll('.sol-tabs [role="tab"]')];
+  const show = (id, focus) => {
+    const tab = tabs.find(t => t.getAttribute("aria-controls") === id); if (!tab) return false;
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) tab.focus();
+    return true;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { show(t.getAttribute("aria-controls")); history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); });
+    t.addEventListener("keydown", e => {
+      const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!n) return;
+      e.preventDefault(); const next = tabs[(i + n + tabs.length) % tabs.length]; show(next.getAttribute("aria-controls"), true);
+    });
+  });
+  const fromHash = () => {
+    const id = location.hash.slice(1) || new URLSearchParams(location.search).get("for");
+    if (id && show(id)) $("choose").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  addEventListener("hashchange", fromHash); fromHash();
+  const viewer = $("viewer");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-view]"); if (!b) return;
+    $("viewerTitle").textContent = b.dataset.title; $("viewerImg").src = b.dataset.view; $("viewerImg").alt = b.dataset.title;
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute("open", "");
+  });
+  $("viewerClose").addEventListener("click", () => viewer.close ? viewer.close() : viewer.removeAttribute("open"));
+  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
 }
