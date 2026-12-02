@@ -425,7 +425,6 @@ window.TENVURA_HI = {
 "Only as encrypted backup files it cannot read": "सिर्फ़ एन्क्रिप्टेड बैकअप फ़ाइलों के रूप में, जिन्हें वह पढ़ नहीं सकता",
 "Only if the clinic uses ABHA / ABDM features, as ABDM's rules require": "सिर्फ़ तब, जब क्लिनिक ABHA / ABDM फ़ीचर इस्तेमाल करे, ABDM के नियमों के अनुसार",
 "Only the logins you create. Each hospital has its own separate database, and staff logins cannot see revenue or the owner's panel.": "सिर्फ़ वे लॉगिन जो आप बनाते हैं। हर अस्पताल का अलग डेटाबेस है, और स्टाफ़ के लॉगिन कमाई या मालिक का पैनल नहीं देख सकते।",
-"Only the question typed and the name of the page; never patient records. Only if the clinic switches the add-on on": "सिर्फ़ लिखा गया सवाल और पेज का नाम; मरीज़ों के रिकॉर्ड कभी नहीं। सिर्फ़ तब, जब क्लिनिक यह ऐड-ऑन चालू करे",
 "Only what the clinic or hospital chooses to enter, typically:": "सिर्फ़ वही जो क्लिनिक या अस्पताल भरना चुने, आमतौर पर:",
 "Only when the clinic itself sends a message to a patient from its own WhatsApp, or when you message us": "सिर्फ़ तब, जब क्लिनिक ख़ुद अपने WhatsApp से मरीज़ को मैसेज भेजे, या आप हमें मैसेज करें",
 "Open WhatsApp": "WhatsApp खोलें",
@@ -821,5 +820,6 @@ window.TENVURA_HI = {
 "Our WhatsApp number is being added. Please try again soon.": "हमारा WhatsApp नंबर जोड़ा जा रहा है। कृपया थोड़ी देर बाद कोशिश करें।",
 "Proprietorship": "प्रोप्राइटरशिप",
 "Status": "स्थिति",
-"Based in": "स्थान"
+"Based in": "स्थान",
+"Only the question typed (long numbers such as mobile numbers hidden), the page name and the earlier questions in the same chat; never patient records. Only if the clinic switches the add-on on": "सिर्फ़ लिखा गया सवाल (मोबाइल जैसे लंबे नंबर छिपाकर), पेज का नाम और उसी चैट के पिछले सवाल; मरीज़ों के रिकॉर्ड कभी नहीं। सिर्फ़ तब, जब क्लिनिक यह ऐड-ऑन चालू करे"
 };
