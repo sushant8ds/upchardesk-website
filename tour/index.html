@@ -90,7 +90,7 @@
     .menu-btn { display: block; }
   }
   @media (max-width: 720px) { .top .btn { padding: 7px 10px; font-size: 13px; } .top .long { display: none; } .top .wrap { gap: 14px; } }
-  @media (max-width: 420px) { .top .btn-sky { padding-inline: 10px; } .top .btn .icon { display: none; } }
+  @media (max-width: 420px) { .top .wrap { gap: 8px; } .top-right { gap: 6px; } .logo { font-size: 18px; gap: 6px; } .logo-mark { width: 24px; height: 24px; } .top .btn-sky { padding-inline: 10px; } .top .btn .icon { display: none; } }
 
   /* Stage */
   .stage { background: radial-gradient(1200px 500px at 85% -10%, rgba(20,178,230,.22), transparent 60%), linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--on-navy); overflow: hidden; }
@@ -506,5 +506,6 @@ document.addEventListener("click", async e => {
   setTimeout(() => (b.textContent = "Copy"), 1500);
 });
 </script>
+<script src="/assets/i18n.js"></script>
 </body>
 </html>
