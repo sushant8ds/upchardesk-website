@@ -64,12 +64,13 @@
     <nav class="menu" id="menu" aria-label="Main">
       <a href="/">Home</a>
       <a href="/features/">Features</a>
-      <a href="/dental/">Dental</a>
+      <a href="/solutions/">Solutions</a>
       <a href="/tour/">Video tour</a>
       <a href="/pricing/">Pricing</a>
       <a href="/about/">About us</a>
     </nav>
     <div class="top-right">
+      <button class="lang-btn" id="langBtn" type="button" lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</button>
       <a class="btn btn-line" href="/demo/"><svg class="icon"><use href="#i-play"/></svg><span class="long">Live </span>Demo</a>
       <a class="btn btn-sky" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Contact<span class="long"> Us</span></a>
     </div>
@@ -79,41 +80,126 @@
 
 <main id="top">
   <section class="page-head">
-    <div class="wrap"><h1>Privacy policy</h1><p>How Tenvura handles the information on this website and in the software we provide to hospitals and clinics. Last updated 25 November 2026.</p></div>
+    <div class="wrap"><h1>Privacy policy</h1><p>How Tenvura protects information on this website and in the software we provide to clinics, dental clinics and hospitals. Last updated 2 December 2026.</p></div>
   </section>
 
   <section class="section legal">
     <div class="wrap legal-body">
-      <p class="legal-note">This is a draft, written to describe what our website and software actually do. It will be reviewed by our advisers.</p>
+      <p><b>In short:</b> a clinic's or hospital's patient records belong to that clinic or hospital. We look after them only to run the software for it. We never sell them, never use them for advertising, and give a full copy back whenever asked.</p>
 
-      <h2>Who we are</h2>
-      <p>Tenvura is a Lucknow-based team that develops and supports software for clinics, dental clinics, nursing homes, hospitals and diagnostic centres. Tenvura is a proprietorship registered with the Ministry of MSME (Udyam registration UDYAM-UP-47-0066203).</p>
+      <nav class="legal-toc" aria-label="Contents">
+        <b>Contents</b>
+        <ol>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#roles">Who is responsible for patient data</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#collect">What the software records</a></li>
+          <li><a href="#use">How we use it</a></li>
+          <li><a href="#where">Where it is stored</a></li>
+          <li><a href="#partners">Services we rely on</a></li>
+          <li><a href="#security">How we keep it safe</a></li>
+          <li><a href="#keep">How long we keep it</a></li>
+          <li><a href="#rights">Your rights</a></li>
+          <li><a href="#breach">If something goes wrong</a></li>
+          <li><a href="#grievance">Grievance officer</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+        </ol>
+      </nav>
 
-      <h2>This website</h2>
+      <h2 id="who">1. Who we are</h2>
+      <p>Tenvura is a Lucknow-based team that builds and supports software for clinics, dental clinics, nursing homes and hospitals. Tenvura is a proprietorship registered with the Ministry of MSME (Udyam registration UDYAM-UP-47-0066203). This policy follows India's Digital Personal Data Protection Act, 2023 (the "DPDP Act") and the rules made under it.</p>
+
+      <h2 id="roles">2. Who is responsible for patient data</h2>
       <ul>
-        <li><b>We do not use cookies, tracking or advertising tools</b>, and this website does not ask for an account.</li>
-        <li><b>Forms are not stored by us.</b> The call-back, feedback and "get the demo link" forms only prepare a WhatsApp message on your own device. Nothing is sent until you press send in WhatsApp, and then it reaches us as a normal WhatsApp message.</li>
-        <li><b>Fonts</b> are loaded from Google Fonts, and the website is hosted by Render. Like any website, these services receive your device's internet address when the page loads.</li>
-        <li><b>The live demos</b> contain only made-up patients. Please do not enter real patient details in a demo. Everything entered there is deleted automatically, at the latest every night.</li>
+        <li><b>The clinic or hospital decides.</b> Each clinic or hospital decides what patient information it records and why. Under the DPDP Act it is the <i>data fiduciary</i> for its patients' information.</li>
+        <li><b>We act on its behalf.</b> Tenvura is its <i>data processor</i>: we store and process that information only to run the software for that clinic or hospital, and only as it instructs.</li>
+        <li><b>Consent is recorded.</b> The software records each patient's consent to digital records, with who took it and when. For a child, the clinic records a parent's or guardian's consent.</li>
       </ul>
 
-      <h2>Patient information in the software we provide</h2>
+      <h2 id="website">3. This website</h2>
       <ul>
-        <li><b>The hospital or clinic decides.</b> Each hospital or clinic decides what patient information it records and why. Under India's Digital Personal Data Protection Act, 2023, it is responsible for that information, and we handle it only on its behalf and on its instructions.</li>
-        <li><b>Consent is recorded.</b> The hospital software records the patient's consent to digital records, with who took it and when.</li>
-        <li><b>Separate database for each customer.</b> Every hospital or clinic has its own separate database. One customer's patients are never visible to another.</li>
-        <li><b>Where it is kept.</b> Databases are hosted with Neon and the software runs on Render, both in their Singapore region. Encrypted nightly backups are kept on GitHub for 30 days.</li>
-        <li><b>Protection.</b> All connections use HTTPS. Staff and owners use separate logins, wrong passwords lock an account for a while, and backups are encrypted with a passphrase held by us.</li>
-        <li><b>Who can see it.</b> Only the hospital's own logins, and our team when the hospital asks us for support or when needed to keep the system running and backed up. We do not sell or share patient information, and we do not use it for advertising.</li>
-        <li><b>Your copy.</b> A hospital or clinic can download a full copy of its data at any time. If it stops using our service, we hand over a complete copy and then delete its database and backups.</li>
+        <li><b>No cookies, tracking or advertising tools.</b> This website does not ask you to create an account.</li>
+        <li><b>Your language choice</b> (Hindi or English) is remembered only in your own browser. It is never sent to us.</li>
+        <li><b>Forms are not stored by us.</b> The demo request, feedback and "get the demo link" forms only prepare a WhatsApp message on your own device. Nothing is sent until you press send in WhatsApp, and then it reaches us as an ordinary WhatsApp message.</li>
+        <li><b>Fonts and hosting.</b> Fonts load from Google Fonts and the website is hosted by Render. Like any website, these services see your device's internet address when a page loads.</li>
+        <li><b>Live demos</b> contain only made-up patients. Please do not enter real patient details in a demo. Everything entered there is deleted automatically, at the latest every night.</li>
       </ul>
 
-      <h2>Your rights</h2>
-      <p>Patients who want to see, correct or remove their information should contact the hospital or clinic that recorded it; we will help that hospital or clinic act on the request. For anything about this website or our service, contact us using the details below.</p>
+      <h2 id="collect">4. What the software records</h2>
+      <p>Only what the clinic or hospital chooses to enter, typically:</p>
+      <ul>
+        <li><b>Patients:</b> name, age, sex, mobile number, address, visits, doctors seen, tests, bills and payments. For hospitals: admissions, beds, operations and discharge details. For dental clinics: appointments, the tooth chart and treatment plans.</li>
+        <li><b>Optional, if the clinic uses them:</b> ABHA number and ABDM consent; insurance policy and claim details; WhatsApp messages sent to patients.</li>
+        <li><b>Staff:</b> name, login name, role and, if the owner uses the salary section, salary records. Passwords are stored only in scrambled (hashed) form; nobody, including us, can read them.</li>
+        <li><b>Activity records:</b> who changed a bill, price or setting and when, so that mistakes can be traced.</li>
+      </ul>
 
-      <h2>Contact</h2>
-      <p>Sushant Tiwari, Founder · WhatsApp <a href="https://wa.me/919362414164" target="_blank" rel="noopener">+91 93624 14164</a> · Lucknow, Uttar Pradesh.</p>
-      <p>If this policy changes, the new version will be published on this page with its date.</p>
+      <h2 id="use">5. How we use it</h2>
+      <ul>
+        <li>To run the software for the clinic or hospital: show records, print slips and bills, make reports and keep backups.</li>
+        <li>To give support when the clinic or hospital asks for it, and to fix problems that stop the system working.</li>
+        <li><b>We never</b> sell patient information, share it with advertisers, use it for marketing, or combine one clinic's data with another's.</li>
+      </ul>
+
+      <h2 id="where">6. Where it is stored</h2>
+      <ul>
+        <li><b>A separate database for every customer.</b> One clinic's patients are never visible to another clinic.</li>
+        <li><b>Location.</b> The software and databases run on Render and Neon, in their Singapore data centres, the nearest location these providers offer to India. Sending data outside India is allowed under the DPDP Act, except to countries the Government of India restricts; Singapore is not restricted.</li>
+        <li><b>Backups.</b> An encrypted copy of each database is made every night and kept for 30 days on GitHub, separate from the main servers, so it survives even if a server fails.</li>
+        <li>If we move to servers inside India, we will update this page and tell our customers.</li>
+      </ul>
+
+      <h2 id="partners">7. Services we rely on</h2>
+      <table>
+        <thead><tr><th>Service</th><th>What it does for us</th><th>When patient data reaches it</th></tr></thead>
+        <tbody>
+          <tr><td>Render</td><td>Runs the software and this website</td><td>Always (encrypted connections)</td></tr>
+          <tr><td>Neon</td><td>Stores each customer's database</td><td>Always, stored encrypted</td></tr>
+          <tr><td>GitHub</td><td>Keeps the encrypted nightly backups</td><td>Only as encrypted backup files it cannot read</td></tr>
+          <tr><td>WhatsApp (Meta)</td><td>Carries messages</td><td>Only when the clinic itself sends a message to a patient from its own WhatsApp, or when you message us</td></tr>
+          <tr><td>National Health Authority (ABDM)</td><td>India's digital health network</td><td>Only if the clinic uses ABHA / ABDM features, as ABDM's rules require</td></tr>
+          <tr><td>Anthropic (AI help assistant add-on)</td><td>Answers staff questions about using the software</td><td>Only the question typed and the name of the page; never patient records. Only if the clinic switches the add-on on</td></tr>
+        </tbody>
+      </table>
+      <p>Insurance claim details are recorded in the software for the hospital's own tracking. The software does not send them to insurers or TPAs; the hospital does that itself.</p>
+
+      <h2 id="security">8. How we keep it safe</h2>
+      <ul>
+        <li>Every connection uses HTTPS encryption.</li>
+        <li>Separate logins for each person, with roles: reception cannot see revenue or the owner's pages.</li>
+        <li>Five wrong passwords lock a login for a while; sensitive changes ask for the password again.</li>
+        <li>Bill corrections and refunds need a reason and stay on record.</li>
+        <li>The QR code on a slip holds a scrambled code, never patient details.</li>
+        <li>Backups are encrypted with a passphrase that only we hold.</li>
+        <li>Every update is checked by more than 800 automatic tests before it reaches a customer.</li>
+        <li>Our team opens a customer's data only when that customer asks for support, or when needed to keep the system running and backed up.</li>
+      </ul>
+
+      <h2 id="keep">9. How long we keep it</h2>
+      <ul>
+        <li>While a clinic uses our service, its records are kept for as long as the clinic wants. Medical records often have to be kept for years by law, and the clinic decides this.</li>
+        <li>A clinic can download a full copy of its data at any time.</li>
+        <li>If a clinic stops using our service, we hand over a complete copy, then delete its database within 30 days. Its encrypted backups expire within a further 30 days.</li>
+        <li>Messages you send us on WhatsApp stay in our WhatsApp until we delete them; ask us and we will.</li>
+      </ul>
+
+      <h2 id="rights">10. Your rights</h2>
+      <ul>
+        <li><b>Patients</b> can ask to see, correct or erase their information, withdraw consent, or name someone to act for them. Please ask the clinic or hospital that recorded it; it decides, and we help it carry the request out quickly. If the law requires a record to be kept, the clinic may keep it.</li>
+        <li><b>Clinics and hospitals</b> can at any time download their data, ask us what we hold, ask us to correct or delete it, and ask which services process it.</li>
+        <li><b>Anyone</b> can contact our grievance officer below. If you are not satisfied with our answer, you may complain to the Data Protection Board of India.</li>
+      </ul>
+
+      <h2 id="breach">11. If something goes wrong</h2>
+      <p>If we find that personal data in our care may have been exposed, we will tell the affected clinic or hospital without delay, with what we know, and help it inform its patients and the Data Protection Board of India as the law requires.</p>
+
+      <h2 id="grievance">12. Grievance officer</h2>
+      <p><b>Sushant Tiwari</b>, Founder, Tenvura, Lucknow, Uttar Pradesh<br>
+      WhatsApp: <a href="https://wa.me/919362414164" target="_blank" rel="noopener">+91 93624 14164</a></p>
+      <p>We reply within 7 days and aim to resolve every complaint within 30 days.</p>
+
+      <h2 id="changes">13. Changes to this policy</h2>
+      <p>If this policy changes, the new version will be published on this page with its date. If a change affects how a customer's patient data is handled, we will tell that customer before it takes effect.</p>
     </div>
   </section>
 </main>
@@ -122,7 +208,7 @@
   <div class="wrap cols">
     <div><h4 data-brand>Tenvura</h4><ul><li><a href="/about/">About us</a></li><li><a href="/about/#feedback">Feedback</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/features/#security">Security</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
     <div><h4>For hospitals</h4><ul><li><a href="/features/#features">OPD &amp; billing</a></li><li><a href="/features/#features">Beds &amp; IPD</a></li><li><a href="/features/#features">Discharge bill</a></li><li><a href="/features/#features">Reports</a></li></ul></div>
-    <div><h4>For clinics</h4><ul><li><a href="/features/#for">Dental clinics</a></li><li><a href="/features/#for">Multi-speciality</a></li><li><a href="/features/#for">Single-doctor</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><h4>For clinics</h4><ul><li><a href="/solutions/#clinic">Clinics</a></li><li><a href="/solutions/#dental">Dental clinics</a></li><li><a href="/solutions/#hospital">Hospitals</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
     <div><h4>Try it</h4><ul><li><a href="/demo/">Live demo</a></li><li><a href="/features/#screens">Screens</a></li><li><a href="/contact/">Book free demo</a></li><li><a href="/features/#features">All features</a></li></ul></div>
     <div><h4>Company</h4><dl id="companyDetails"></dl></div>
   </div>
