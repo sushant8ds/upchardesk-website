@@ -3,4 +3,4 @@ Allow: /
 Disallow: /demo/open/
 Disallow: /dental/demo/
 
-Sitemap: https://upchardesk.onrender.com/sitemap.xml
+Sitemap: https://tenvura.in/sitemap.xml
