@@ -38,11 +38,17 @@ def esc(text):
     return html.escape(text, quote=True)
 
 
-def head(title, desc, url, graph, og_type="website"):
+def alternates(en_url, hi_url):
+    return (f'<!-- parts:hreflang --><link rel="alternate" hreflang="en-IN" href="{en_url}">'
+            f'<link rel="alternate" hreflang="hi-IN" href="{hi_url}">'
+            f'<link rel="alternate" hreflang="x-default" href="{en_url}"><!-- /parts:hreflang -->')
+
+
+def head(title, desc, url, graph, og_type="website", lang="en", alt=""):
     t, d = esc(title), esc(desc)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}"{' data-page-lang="hi"' if lang == "hi" else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -56,7 +62,7 @@ def head(title, desc, url, graph, og_type="website"):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="{"hi_IN" if lang == "hi" else "en_IN"}">
 <meta name="theme-color" content="#222c7d">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/img/share-card.png">
@@ -64,6 +70,7 @@ def head(title, desc, url, graph, og_type="website"):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
+{alt}
 <script type="application/ld+json">{ld}</script>
 """
 
@@ -347,7 +354,8 @@ for page in PAGES:
 {page['body']}
   </article>
 </main>"""
-    write(SITE / page["slug"] / "index.html", head(page["title"], page["desc"], url, graph) + TOP + body + FOOT)
+    hi_alt = alternates(url, f"{BASE}/hi/{page['slug']}/")
+    write(SITE / page["slug"] / "index.html", head(page["title"], page["desc"], url, graph, alt=hi_alt) + TOP + body + FOOT)
 
 
 def nice(day):
@@ -389,6 +397,73 @@ write(SITE / "blog" / "index.html",
 {cards}
   </div>
 </main>""" + FOOT)
+
+
+# ---------------------------------------------------------------------------------------------
+# Hindi pages (/hi/...), with the header and footer in Hindi
+# ---------------------------------------------------------------------------------------------
+sys.path.insert(0, str(SITE / "tools"))
+import pages_hi  # noqa: E402
+
+HI = json.loads(subprocess.run(["node", "-e", "global.window={};require(process.argv[1]);console.log(JSON.stringify(window.TENVURA_HI))",
+                                str((SITE / "assets" / "i18n-hi.js").resolve())], capture_output=True, text=True, check=True).stdout)
+
+
+def to_hindi(fragment):
+    """Header/footer text and labels in Hindi, from the site's own word list"""
+    def text(m):
+        raw = m.group(1)
+        key = html.unescape(" ".join(raw.split()))
+        return ">" + raw.replace(raw.strip(), esc(HI[key])) + "<" if key in HI and raw.strip() else m.group(0)
+    out = re.sub(r">([^<>]+)<", text, fragment)
+    out = re.sub(r'(aria-label|title)="([^"]+)"', lambda m: f'{m.group(1)}="{esc(HI.get(m.group(2), m.group(2)))}"', out)
+    out = out.replace('<button class="lang-btn" id="langBtn" type="button" lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</button>',
+                      '<button class="lang-btn" id="langBtn" type="button" lang="en" aria-label="Read in English">English</button>')
+    return out
+
+
+TOP_HI, FOOT_HI = to_hindi(TOP), to_hindi(FOOT)
+
+
+def faqs_hi(items):
+    return faqs(items)
+
+
+def cta_hi(text):
+    return f'''<div class="cta"><b>{esc(text)}</b><p style="margin:6px 0 12px">बनावटी मरीज़ों वाला लाइव डेमो खुद चलाएँ, या अपने अस्पताल या क्लिनिक में मुफ़्त डेमो के लिए WhatsApp करें।</p>
+<a class="btn btn-sky" href="/demo/">लाइव डेमो खोलें</a> <a class="btn btn-line" href="/contact/">मुफ़्त डेमो बुक करें</a> <a class="btn btn-line" href="/pricing/#calculator">अपना दाम निकालें</a></div>'''
+
+
+def related_hi(links):
+    return '<div class="related"><h2>ये भी देखें</h2><ul>' + "".join(f'<li><a href="{u}">{esc(n)}</a></li>' for n, u in links) + "</ul></div>"
+
+
+for page in pages_hi.pages(shot, faqs_hi, cta_hi, related_hi):
+    path = f"/hi/{page['slug']}/" if page["slug"] else "/hi/"
+    url, en_url = BASE + path, BASE + page["en"]
+    items = [("होम", BASE + "/hi/")] + ([] if not page["slug"] else [(page["crumb"], url)])
+    trail, trail_data = crumbs(items) if page["slug"] else ("", None)
+    graph = [ORG, software("Tenvura: " + page["crumb"], page["desc"], url, page["price"])] + ([trail_data] if trail_data else [])
+    body = f"""<main id="top">
+  <article class="article article-wide" lang="hi">
+    {trail}
+    <h1>{esc(page['h1'])}</h1>
+{page['body']}
+  </article>
+</main>"""
+    write(SITE / path.strip("/") / "index.html", head(page["title"], page["desc"], url, graph, lang="hi", alt=alternates(en_url, url)) + TOP_HI + body + FOOT_HI)
+
+# Hand-written English pages that have a Hindi version
+for rel, hi_path in (("index.html", "/hi/"), ("pricing/index.html", "/hi/pricing/")):
+    f = SITE / rel
+    text = f.read_text(encoding="utf-8")
+    en_url = BASE + "/" + rel.replace("index.html", "")
+    block = alternates(en_url, BASE + hi_path)
+    if "<!-- parts:hreflang -->" in text:
+        text = re.sub(r"<!-- parts:hreflang -->.*?<!-- /parts:hreflang -->", lambda _: block, text, flags=re.S)
+    else:
+        text = text.replace(f'<link rel="canonical" href="{en_url}">', f'<link rel="canonical" href="{en_url}">\n{block}', 1)
+    f.write_text(text, encoding="utf-8")
 
 # ---------------------------------------------------------------------------------------------
 # Sitemap: every indexable page, with the date its file last changed

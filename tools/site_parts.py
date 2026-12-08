@@ -55,24 +55,28 @@ def put(page: str, name: str, body: str, after: str = None, inside: str = None) 
     return page
 
 
-def actionbar(page_path: str) -> str:
-    topic = {"/pricing/": "the price for my hospital", "/demo/": "a demo"}.get(page_path, "a demo of your hospital software")
+def actionbar(page_path: str, hindi: bool = False) -> str:
+    if hindi:
+        message, labels = "नमस्ते Tenvura, मुझे आपके अस्पताल सॉफ़्टवेयर का डेमो चाहिए।", ("WhatsApp", "कॉल करें", "लाइव डेमो", "संपर्क करें")
+    else:
+        topic = {"/pricing/": "the price for my hospital", "/demo/": "a demo"}.get(page_path, "a demo of your hospital software")
+        message, labels = "Hello Tenvura, I would like " + topic + ".", ("WhatsApp", "Call", "Live demo", "Contact us")
     parts = []
     if WA:
-        parts.append(f'<a href="{esc(wa_link("Hello Tenvura, I would like " + topic + "."))}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>')
+        parts.append(f'<a href="{esc(wa_link(message))}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>{labels[0]}</a>')
     if TEL:
-        parts.append(f'<a href="tel:{TEL}"><svg class="icon"><use href="#i-phone"/></svg>Call</a>')
-    parts.append('<a href="/demo/" class="ab-main"><svg class="icon"><use href="#i-play"/></svg>Live demo</a>')
-    return '<nav class="actionbar" aria-label="Contact us">' + "".join(parts) + "</nav>"
+        parts.append(f'<a href="tel:{TEL}"><svg class="icon"><use href="#i-phone"/></svg>{labels[1]}</a>')
+    parts.append(f'<a href="/demo/" class="ab-main"><svg class="icon"><use href="#i-play"/></svg>{labels[2]}</a>')
+    return f'<nav class="actionbar" aria-label="{labels[3]}">' + "".join(parts) + "</nav>"
 
 
-def contact_line() -> str:
+def contact_line(hindi: bool = False) -> str:
     bits = []
     if TEL:
-        bits.append(f'Call or WhatsApp <a href="tel:{TEL}">{esc(PHONE)}</a>')
+        bits.append(f'{"कॉल या WhatsApp" if hindi else "Call or WhatsApp"} <a href="tel:{TEL}">{esc(PHONE)}</a>')
     if CONFIG.get("email"):
         bits.append(f'<a href="mailto:{esc(CONFIG["email"])}">{esc(CONFIG["email"])}</a>')
-    bits.append("Hindi and English")
+    bits.append("हिंदी और अंग्रेज़ी" if hindi else "Hindi and English")
     return '<p class="foot-contact">' + " · ".join(bits) + "</p>"
 
 
@@ -96,8 +100,9 @@ for path in sorted(ROOT.rglob("*.html")):
         continue          # tours and redirect pages have their own layout
     url = "/" + str(path.relative_to(ROOT).parent).replace(".", "").strip("/") + "/"
     url = url.replace("//", "/")
-    new = put(page, "actionbar", actionbar(url), after="</footer>")
-    new = put(new, "contact", contact_line(), after='<div class="wrap foot-base">')
+    hindi = 'data-page-lang="hi"' in page[:400]
+    new = put(page, "actionbar", actionbar(url, hindi), after="</footer>")
+    new = put(new, "contact", contact_line(hindi), after='<div class="wrap foot-base">')
     new = put(new, "stats", stats(), inside='<div class="stats" id="stats">')
     new = put(new, "features", features(), inside='<div class="features" id="featureGrid">')
     if new != page:

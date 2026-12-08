@@ -25,7 +25,18 @@ Rule for every page: only features that really work, no made-up numbers, reviews
 
 Also (other repositories): the hospital and dental software now send `X-Robots-Tag: noindex` on every page and serve a `robots.txt`, so logins, patient pages and the demos are never listed on Google. A real hospital's own `/book` page may be listed.
 
+## 2026-12-09: Hindi pages and the first guide (branch `hindi-pages`)
+
+| What | Why | Files | Undo |
+|---|---|---|---|
+| Hindi pages: /hi/, /hi/pricing/, and /hi/ versions of the four main pages, with Hindi header and footer | Google could not see the Hindi text (it was switched in the browser only) | `tools/pages_hi.py`, `tools/build_pages.py` | delete `hi/` and run the tool |
+| hreflang en-IN / hi-IN / x-default on each English and Hindi pair | tells Google which page to show to Hindi and English searchers | `tools/build_pages.py` (`parts:hreflang`) | remove the blocks |
+| हिंदी button opens the real Hindi page when there is one, and remembers the choice; other pages still translate in place | one URL per language | `assets/i18n.js` | revert the alternates part |
+| Guide: "Hospital management software price in India" | the most-asked buyer question; real published prices only | `tools/posts.json` | remove the entry |
+| Homepage company record has the same @id as the other pages | one consistent company for Google | `index.html` | — |
+| IndexNow key file at the site root | lets Bing and other engines be told about new pages at once | `<key>.txt`, `tools/indexnow_key.txt` | delete both |
+
 ## Still to do
-- Hindi pages (/hi/) for the homepage, pricing and the four main pages, with hreflang
-- A guide each month (first: hospital software price in India)
+- A guide each month (next: cashless insurance and TPA workflow for small hospitals, with IRDAI sources)
+- City pages only when they pass the "3 real local facts" test (Kushinagar first)
 - Button colour contrast (#14b2e6 with white text is below the accessibility guideline); needs a design decision
