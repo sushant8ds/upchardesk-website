@@ -7,7 +7,9 @@
 <meta name="description" content="Tenvura pricing: a ₹1,200 a month base plan for clinics, dental clinics and hospitals, with add-ons only if you need them. Setup, training and support included.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"></noscript>
 <meta property="og:title" content="Hospital &amp; Clinic Software Price: ₹1,200 a Month · Tenvura">
 <meta property="og:description" content="Tenvura pricing: a ₹1,200 a month base plan for clinics, dental clinics and hospitals, with add-ons only if you need them. Setup, training and support included.">
 <meta property="og:type" content="website">
@@ -60,7 +62,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Home"><img class="logo-mark" src="/img/tenvura-symbol.svg" alt="" width="30" height="30"><span data-brand-split>Tenvura</span></a>
+    <a class="logo" href="/" aria-label="Tenvura home"><img class="logo-mark" src="/img/tenvura-symbol.svg" alt="" width="30" height="30"><span data-brand-split>Tenvura</span></a>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="/">Home</a>
       <a href="/features/">Features</a>
@@ -103,6 +105,7 @@
         <div class="glass price-card">
           <span class="tag">Base plan</span>
           <div class="amount" id="price">₹1,200 <small>per month</small></div>
+          <p class="gst-note">No GST added. No setup fee.</p>
           <h3>For every clinic, dental clinic and hospital</h3>
           <ul>
             <li><svg class="icon"><use href="#i-check"/></svg>OPD, billing, reports, or the dental tools</li><li><svg class="icon"><use href="#i-check"/></svg>Unlimited patients and bills</li>
@@ -135,7 +138,7 @@
 
   <section class="section tinted" id="addons" aria-labelledby="addons-title">
     <div class="wrap">
-      <div class="head"><div><h2 id="addons-title">Add-ons</h2><p>Add them when you need them and remove them any month. Prices are per month, on top of the base plan.</p></div></div>
+      <div class="head"><div><h2 id="addons-title">Add-ons</h2><p>Add them when you need them and remove them any month. Prices are per month, on top of the base plan. Add-ons are part of the hospital and clinic edition; the dental edition includes its dental tools in the base plan.</p></div></div>
       <table class="addons">
         <thead><tr><th scope="col">Add-on</th><th scope="col">Per month</th></tr></thead>
         <tbody>
@@ -153,9 +156,40 @@
       </table>
       <div class="examples">
         <div><h3>A clinic</h3><b>₹1,200</b><p>Base plan only.</p></div>
-        <div><h3>A dental clinic with WhatsApp reminders</h3><b>₹1,500</b><p>Base ₹1,200 + WhatsApp ₹300.</p></div>
+        <div><h3>A clinic with online booking and a token screen</h3><b>₹1,800</b><p>Base ₹1,200 + booking link ₹300 + token screen ₹300.</p></div>
         <div><h3>A nursing home with insurance</h3><b>₹2,500</b><p>Base ₹1,200 + IPD ₹800 + insurance ₹500.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="head"><div><h2 id="calc-title">Work out your price</h2><p>Tick what you need. The total is what you pay: no GST added, no setup fee.</p></div></div>
+      <form class="calc" id="calc" onsubmit="return false">
+        <div class="calc-presets" role="group" aria-label="Start from">
+          <button type="button" data-preset="">Clinic</button>
+          <button type="button" data-preset="">Dental clinic</button>
+          <button type="button" data-preset="ipd">Nursing home</button>
+          <button type="button" data-preset="ipd,insurance,lab">Hospital</button>
+        </div>
+        <fieldset class="calc-list">
+          <legend>Base plan <b>₹1,200</b></legend>
+          <label class="calc-row"><input type="checkbox" name="addon" value="ipd" data-monthly="800"> <span>Beds, admissions & discharge (IPD)</span><b>₹800</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="insurance" data-monthly="500"> <span>Insurance & TPA desk</span><b>₹500</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="whatsapp" data-monthly="300"> <span>WhatsApp messages to patients</span><b>₹300</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="lab" data-monthly="400"> <span>Lab reports</span><b>₹400</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="reminders" data-monthly="500"> <span>Automatic WhatsApp reminders</span><b>₹500</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="booking" data-monthly="300"> <span>Online booking link</span><b>₹300</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="token" data-monthly="300"> <span>Token display screen</span><b>₹300</b></label>
+          <label class="calc-row"><input type="checkbox" name="addon" value="hindi" data-monthly="200"> <span>Hindi screens</span><b>₹200</b></label>
+          <label class="calc-row"><span>Extra branches (other locations)</span><input type="number" id="calcBranches" min="0" max="20" value="0" inputmode="numeric" aria-label="Extra branches"><b>₹800 each</b></label>
+        </fieldset>
+        <div class="calc-total" aria-live="polite">
+          <div><span>Per month</span><b id="calcMonthly">₹1,200</b></div>
+          <div><span>Per year, paid yearly (10 months)</span><b id="calcYearly">₹12,000</b></div>
+          <a class="btn btn-sky" id="calcAsk" href="/contact/"><svg class="icon"><use href="#i-chat"/></svg>Get my exact price on WhatsApp</a>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -206,7 +240,10 @@
           <details><summary>Can we change our prices and beds ourselves?</summary><p>Yes. The owner can edit the whole price list and the beds at any time, confirming each change with their password.</p></details>
           <details><summary>Is it ready for ABDM and ABHA?</summary><p>It records patients' ABHA numbers and consent, and prints your HFR facility ID and each doctor's registration and HPR ID on slips and bills.</p></details>
           <details><summary>Which add-ons do we need?</summary><p>A clinic usually needs none. A hospital or nursing home needs beds &amp; IPD. Ask us on WhatsApp and we will suggest the smallest setup that works for you.</p></details>
-          <details><summary>What if we want to stop using it?</summary><p>You pay monthly with no lock-in. We give you a complete copy of all your data.</p></details>
+          <details><summary>Is GST added to these prices?</summary><p>No. Tenvura is not registered for GST at present, so the price shown is the price you pay. If that ever changes, we will tell you well in advance.</p></details>
+          <details><summary>Does paying yearly also cover the add-ons?</summary><p>Yes. Paying for a year in advance costs 10 months of your whole plan, base plan and add-ons together.</p></details>
+          <details><summary>Is there a setup or installation fee?</summary><p>No. Setup, entering your doctors and price list, and staff training are included in the monthly price.</p></details>
+          <details><summary>What if we want to stop using it?</summary><p>You pay monthly with no lock-in. We give you a complete copy of all your data, and the owner can also download it from the software at any time.</p></details>
         </div>
       </div>
     </div>
@@ -227,15 +264,17 @@
   <div class="wrap cols">
     <div><h4 data-brand>Tenvura</h4><ul><li><a href="/about/">About us</a></li><li><a href="/about/#feedback">Feedback</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/blog/">Blog</a></li><li><a href="/features/#security">Security</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul></div>
     <div><h4>For hospitals</h4><ul><li><a href="/features/#features">OPD &amp; billing</a></li><li><a href="/features/#features">Beds &amp; IPD</a></li><li><a href="/features/#features">Discharge bill</a></li><li><a href="/features/#features">Reports</a></li></ul></div>
-    <div><h4>For clinics</h4><ul><li><a href="/solutions/#clinic">Clinics</a></li><li><a href="/solutions/#dental">Dental clinics</a></li><li><a href="/solutions/#hospital">Hospitals</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><h4>For clinics</h4><ul><li><a href="/clinic-management-software/">Clinic software</a></li><li><a href="/dental-clinic-management-software/">Dental clinic software</a></li><li><a href="/hospital-management-software/">Hospital software</a></li><li><a href="/nursing-home-management-software/">Nursing home software</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
     <div><h4>Try it</h4><ul><li><a href="/demo/">Live demo</a></li><li><a href="/features/#screens">Screens</a></li><li><a href="/contact/">Book free demo</a></li><li><a href="/features/#features">All features</a></li></ul></div>
     <div><h4>Company</h4><dl id="companyDetails"></dl></div>
   </div>
   <div class="wrap foot-base">
+<!-- parts:contact --><p class="foot-contact">Call or WhatsApp <a href="tel:+919362414164">+91 93624 14164</a> · Hindi and English</p><!-- /parts:contact -->
     <span class="logo"><img class="logo-mark" src="/img/tenvura-symbol-white.svg" alt="" width="30" height="30"><span data-brand>Tenvura</span></span>
     <p>© <span id="year"></span> <span data-brand>Tenvura</span> · Hospital &amp; clinic software · Lucknow. All patient names and amounts in screenshots are made up.</p>
   </div>
 </footer>
+<!-- parts:actionbar --><nav class="actionbar" aria-label="Contact us"><a href="https://wa.me/919362414164?text=Hello%20Tenvura%2C%20I%20would%20like%20the%20price%20for%20my%20hospital." target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a><a href="tel:+919362414164"><svg class="icon"><use href="#i-phone"/></svg>Call</a><a href="/demo/" class="ab-main"><svg class="icon"><use href="#i-play"/></svg>Live demo</a></nav><!-- /parts:actionbar -->
 
 <script src="/assets/site.js"></script>
 <script src="/assets/i18n.js"></script>
