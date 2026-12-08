@@ -27,6 +27,10 @@
     [/^Enlarge: (.+)$/, m => `बड़ा करें: ${lookup(m[1]) || m[1]}`],
     [/^We couldn't find "(.+)"\. Ask us on WhatsApp, we may already do it\.$/, m => `"${m[1]}" नहीं मिला। WhatsApp पर पूछिए, हो सकता है हम यह पहले से करते हों।`]
   ];
+  // Pages with a real Hindi version (/hi/...) link to it with <link rel="alternate" hreflang="hi-IN">.
+  // The button then opens that page, and a Hindi page's button opens its English page.
+  const alt = code => { const l = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]'); return l ? new URL(l.href).pathname : null; };
+
   let DICT = null;
   function lookup(text) {
     const key = norm(text);
@@ -87,8 +91,21 @@
   }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* not kept */ } }
 
+  if (document.documentElement.getAttribute("data-page-lang") === "hi") {
+    save("hi");
+    if (btn) {
+      btn.textContent = "English"; btn.lang = "en"; btn.setAttribute("aria-label", "Read in English");
+      btn.addEventListener("click", () => { save("en"); location.href = alt("en-IN") || "/"; });
+    }
+    // The page is written in Hindi; this only covers bits that scripts add (company details, messages)
+    loadHindi(err => { if (!err) translatePage(); });
+    return;
+  }
+  if (lang === "hi" && alt("hi-IN")) { location.replace(alt("hi-IN")); return; }
+
   if (btn) btn.addEventListener("click", () => {
     if (document.documentElement.lang === "hi") { save("en"); location.reload(); return; }
+    if (alt("hi-IN")) { save("hi"); location.href = alt("hi-IN"); return; }
     save("hi"); loadHindi(err => { if (!err) translatePage(); });
   });
 

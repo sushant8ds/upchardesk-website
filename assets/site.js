@@ -7,7 +7,7 @@ const CONFIG = {
   brand: "Tenvura",            // the company / product name
   logoParts: ["Ten", "vura"],          // header logo: first part dark, second part blue
   whatsapp: "919362414164",            // WhatsApp number with country code, digits only, e.g. "919XXXXXXXXX"
-  phone: "",                           // e.g. "+91 9XXXX XXXXX"
+  phone: "+91 93624 14164",            // e.g. "+91 9XXXX XXXXX"
   email: "",                           // e.g. "hello@yourdomain.in"
   city: "Lucknow, Uttar Pradesh",
   demoUrl: "/demo/open/",               // forwards to the live demo (its address is set in demo/open/index.html)
@@ -24,8 +24,7 @@ const CONFIG = {
   numbers: [                           // only numbers you can prove
     { value: "1", label: "hospital live, in daily use" },
     { value: "2", label: "editions: hospital and dental" },
-    { value: "800+", label: "automatic checks before every update" },
-    { value: "100", label: "Google Lighthouse speed score" }
+    { value: "900+", label: "automatic checks before every update" }
   ],
   team: [                              // photo: a file published with the page ("img/...") or a web address ("https://...")
     { name: "Sushant Tiwari", role: "Founder & Owner", qual: "", about: "Builds the software and works with every hospital we set up.", photo: "/img/team-sushant.webp" },
@@ -65,6 +64,11 @@ const FEATURES = [
   { icon: "i-tooth", title: "Dental tools", text: "For dental clinics: chairs, tooth chart, treatment plans and instalments.", keys: "dental dentist tooth teeth chart chair treatment plan instalment" },
   { icon: "i-chat", addon: true, title: "WhatsApp messages", text: "Report-ready messages and follow-up reminders, in Hindi or English, from your own WhatsApp.", keys: "whatsapp message reminder follow-up followup report ready sms" },
   { icon: "i-shield", addon: true, title: "Insurance & TPA desk", text: "Cashless and reimbursement claims, PM-JAY included, tracked step by step.", keys: "insurance tpa cashless claim pmjay ayushman reimbursement" },
+  { icon: "i-flask", addon: true, title: "Lab reports", text: "Results of billed tests with reference ranges, high and low marked, printed on your letterhead.", keys: "lab laboratory pathology report results reference range cbc test report print" },
+  { icon: "i-chat", addon: true, title: "Automatic WhatsApp reminders", text: "Follow-up, booking and appointment-day reminders and report-ready messages go out by themselves.", keys: "automatic reminder whatsapp follow-up appointment booking confirmation report ready" },
+  { icon: "i-qr", addon: true, title: "Online booking link", text: "Patients book a doctor and a day from their phone; the desk registers them in one click when they arrive.", keys: "online booking appointment book doctor link qr poster patient phone" },
+  { icon: "i-users", addon: true, title: "Token display screen", text: "The waiting-room TV shows and announces the token being called for each doctor. Numbers only, never names.", keys: "token display screen tv queue waiting room call next number announcement" },
+  { icon: "i-id", addon: true, title: "Hindi screens", text: "The whole software in Hindi for your staff, with a one-click switch to English.", keys: "hindi language screens staff hindi software english switch" },
   { icon: "i-phone", title: "Any computer or phone", text: "Opens in the browser. No server to buy and nothing to install.", keys: "phone mobile computer tablet browser install server" }
 ];
 
@@ -295,4 +299,33 @@ if (document.querySelector(".sol-tabs")) {
   });
   $("viewerClose").addEventListener("click", () => viewer.close ? viewer.close() : viewer.removeAttribute("open"));
   viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+}
+
+// Pricing calculator (/pricing/#calculator): the page lists every price without JavaScript;
+// this only adds up what is ticked. Yearly = 10 months of the whole plan.
+if ($("calc")) {
+  const form = $("calc"), rupees = n => "₹" + n.toLocaleString("en-IN");
+  const boxes = [...form.querySelectorAll('input[name="addon"]')];
+  const update = () => {
+    const chosen = boxes.filter(b => b.checked);
+    const branches = Math.max(0, Math.min(20, parseInt($("calcBranches").value, 10) || 0));
+    const monthly = 1200 + chosen.reduce((sum, b) => sum + Number(b.dataset.monthly), 0) + 800 * branches;
+    $("calcMonthly").textContent = rupees(monthly);
+    $("calcYearly").textContent = rupees(monthly * 10);
+    const names = chosen.map(b => b.closest("label").querySelector("span").textContent);
+    if (branches) names.push(`${branches} extra branch${branches > 1 ? "es" : ""}`);
+    const link = waLink(`Hello Tenvura, I would like a demo. My plan: base plan${names.length ? " + " + names.join(", ") : ""} (${rupees(monthly)} a month).`);
+    if (link) { $("calcAsk").href = link; $("calcAsk").target = "_blank"; $("calcAsk").rel = "noopener"; }
+  };
+  form.addEventListener("change", update);
+  form.addEventListener("input", update);
+  for (const button of form.querySelectorAll("[data-preset]")) {
+    button.addEventListener("click", () => {
+      const keys = button.dataset.preset ? button.dataset.preset.split(",") : [];
+      boxes.forEach(b => { b.checked = keys.includes(b.value); });
+      form.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      update();
+    });
+  }
+  update();
 }
