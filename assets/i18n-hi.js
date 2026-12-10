@@ -851,7 +851,7 @@ window.TENVURA_HI = {
 "Hospital & clinic management software,": "अस्पताल और क्लिनिक मैनेजमेंट सॉफ़्टवेयर,",
 "Healthcare software,": "हेल्थकेयर सॉफ़्टवेयर,",
 "Hindi and English": "हिंदी और अंग्रेज़ी",
-"Hospital & Clinic Management Software in Lucknow, UP · Tenvura": "लखनऊ, यूपी में अस्पताल और क्लिनिक मैनेजमेंट सॉफ़्टवेयर · Tenvura",
+"Tenvura · Hospital & Clinic Management Software, Lucknow": "Tenvura · अस्पताल और क्लिनिक मैनेजमेंट सॉफ़्टवेयर, लखनऊ",
 "No lock-in. Pay monthly, and take a full copy of your data any time.": "कोई बंधन नहीं। हर महीने भुगतान करें, और कभी भी अपने डेटा की पूरी कॉपी लें।",
 "On-site setup": "आपकी जगह पर सेटअप",
 "One base plan,": "एक बेस प्लान,",

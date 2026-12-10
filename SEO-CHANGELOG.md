@@ -40,3 +40,9 @@ Also (other repositories): the hospital and dental software now send `X-Robots-T
 - A guide each month (next: cashless insurance and TPA workflow for small hospitals, with IRDAI sources)
 - City pages only when they pass the "3 real local facts" test (Kushinagar first)
 - Button colour contrast (#14b2e6 with white text is below the accessibility guideline); needs a design decision
+
+## 2026-12-10: Brand name for Google (branch `site-name`)
+
+| What | Why | Files | Undo |
+|---|---|---|---|
+| Homepage `WebSite` record and `og:site_name` with the name "Tenvura"; homepage title starts with "Tenvura" | Google corrects "Tenvura" to "Tensura"; these state the site's name clearly | `index.html`, `assets/i18n-hi.js` | remove the `WebSite` record and `og:site_name`; put back the old title |
