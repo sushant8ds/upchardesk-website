@@ -58,7 +58,7 @@ const FEATURES = [
   { icon: "i-chart", title: "Reports & growth charts", text: "Daily collection by cash, UPI and card, plus bar, pie and heatmap charts of money, patients and visits, month by month.", keys: "reports collection daily revenue owner accounts income analytics charts graphs growth pie bar heatmap trend busy hours" },
   { icon: "i-users", title: "Staff & salaries", text: "Doctors with fees and registration details, employees and monthly salary tracking.", keys: "staff salaries salary employees doctors payroll" },
   { icon: "i-lock", title: "A login for each person", text: "Reception never sees revenue. Switch off a login the day someone leaves.", keys: "login logins password users roles access staff login security" },
-  { icon: "i-shield", title: "ABHA & ABDM ready", text: "Records ABHA and patient consent, and prints your HFR and doctors' HPR IDs.", keys: "abha abdm hfr hpr consent government ayushman" },
+  { icon: "i-shield", title: "ABHA support", text: "Records ABHA and patient consent, and prints your HFR and doctors' HPR IDs. ABDM integration is approved in NHA's sandbox.", keys: "abha abdm hfr hpr consent government ayushman" },
   { icon: "i-rupee", title: "Change your own prices", text: "The owner edits the price list and beds, confirmed with their password.", keys: "prices price list rates edit change fees" },
   { icon: "i-db", title: "Your data, always", text: "Nightly encrypted backup, and download a full copy of your data any time.", keys: "backup data download export copy" },
   { icon: "i-tooth", title: "Dental tools", text: "For dental clinics: chairs, tooth chart, treatment plans and instalments.", keys: "dental dentist tooth teeth chart chair treatment plan instalment" },
