@@ -29,7 +29,9 @@ FOOT = about[about.index("</main>") + len("</main>"):]
 
 FONT = "https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
 ORG_ID = BASE + "/#organization"
-AUTHOR = {"@type": "Person", "name": "Sushant Tiwari", "jobTitle": "Founder, Tenvura", "url": BASE + "/about/#team"}
+# Hidden for now (kept so it can be shown again):
+# AUTHOR = {"@type": "Person", "name": "Sushant Tiwari", "jobTitle": "Founder, Tenvura", "url": BASE + "/about/#team"}
+AUTHOR = {"@type": "Organization", "name": "Tenvura team", "url": BASE + "/about/#team"}
 AREAS = ("Lucknow, and the districts around Kushinagar in eastern Uttar Pradesh and western Bihar, "
          "such as Kushinagar, Gorakhpur, Deoria, Maharajganj, Gopalganj, Siwan and West Champaran")
 
@@ -374,7 +376,7 @@ for post in POSTS:
   <article class="article">
     {trail}
     <h1>{esc(post['title'])}</h1>
-    <p class="meta">By <a href="/about/#team">Sushant Tiwari</a>, founder of Tenvura · {nice(post['date'])}{updated}</p>
+    <p class="meta">By <a href="/about/#team">the Tenvura team</a> · {nice(post['date'])}{updated}</p>
 {post['body']}
 {cta("Want to see how this works in practice?")}
 {related([(n, u) for n, u in post.get("related", [])])}
