@@ -27,13 +27,9 @@ const CONFIG = {
     { value: "900+", label: "automatic checks before every update" }
   ],
   team: [                              // photo: a file published with the page ("img/...") or a web address ("https://...")
-    // Hidden for now (kept so it can be shown again):
-    // { name: "Sushant Tiwari", role: "Founder & Owner", qual: "", about: "Builds the software and works with every hospital we set up.", photo: "/img/team-sushant.webp" },
     { name: "P.C. Tiwari", role: "Founder & Owner", qual: "", about: "Leads the company and its work with hospitals and clinics.", photo: "/img/team-pc.webp" },
     { name: "Shivam Tripathi", role: "Co-founder & Finance Director", qual: "", about: "Co-founded the company and looks after its finances, plans and billing.", photo: "/img/team-shivam.webp" },
     { name: "Dr. Punit Tiwari", role: "Medical Advisor", qual: "MBBS \u00b7 Orthopaedic resident", about: "Brings a doctor's view of the OPD and the wards to the software.", photo: "/img/team-punit.webp" },
-    // Hidden for now (kept so it can be shown again):
-    // { name: "Aradhana Tiwari", role: "Research & Quality Lead", qual: "B.Sc, M.Sc (Chemistry) \u00b7 PhD ongoing", about: "Checks every feature carefully before it reaches a hospital.", photo: "/img/team-aradhana.webp" }
   ],
   reviews: [                           // only real feedback, with the doctor's permission
     // { name: "Dr. ...", place: "... Hospital, ...", text: "...", stars: 5 }

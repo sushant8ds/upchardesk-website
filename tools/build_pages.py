@@ -29,8 +29,6 @@ FOOT = about[about.index("</main>") + len("</main>"):]
 
 FONT = "https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
 ORG_ID = BASE + "/#organization"
-# Hidden for now (kept so it can be shown again):
-# AUTHOR = {"@type": "Person", "name": "Sushant Tiwari", "jobTitle": "Founder, Tenvura", "url": BASE + "/about/#team"}
 AUTHOR = {"@type": "Organization", "name": "Tenvura team", "url": BASE + "/about/#team"}
 AREAS = ("Lucknow, and the districts around Kushinagar in eastern Uttar Pradesh and western Bihar, "
          "such as Kushinagar, Gorakhpur, Deoria, Maharajganj, Gopalganj, Siwan and West Champaran")
