@@ -84,7 +84,7 @@
       document.head.appendChild(f);
     }
     if (window.TENVURA_HI) { DICT = window.TENVURA_HI; done(); return; }
-    const s = document.createElement("script"); s.src = "/assets/i18n-hi.js?v=1";
+    const s = document.createElement("script"); s.src = "/assets/i18n-hi.js?v=2";
     s.onload = () => { DICT = window.TENVURA_HI || {}; done(); };
     s.onerror = () => done(new Error("load"));
     document.head.appendChild(s);
