@@ -146,12 +146,7 @@
     "Opening doctor-wise revenue": "डॉक्टर के हिसाब से कमाई खुल रही है", "Logging in on the phone": "फ़ोन पर लॉग इन",
     "Opening the beds": "बेड खुल रहे हैं", "Opening the slip": "पर्ची खुल रही है", "Skipping ahead": "आगे बढ़ते हैं", "Fast forward": "तेज़ी से आगे",
     "Chapter": "भाग", "of": "में से", "Play": "चलाएँ", "Pause": "रोकें", "Back": "पीछे", "Next": "आगे",
-    "Voice on": "आवाज़ चालू", "Voice off": "आवाज़ बंद", "Full screen": "पूरी स्क्रीन", "Playback speed": "रफ़्तार",
-    "This device has no Hindi voice. The captions stay on.": "इस डिवाइस में हिंदी आवाज़ नहीं है। कैप्शन चालू रहेंगे।",
-    "This device has no voice. The captions stay on.": "इस डिवाइस में आवाज़ नहीं है। कैप्शन चालू रहेंगे।",
-    "This device's Hindi voice isn't answering. The captions stay on.": "इस डिवाइस की हिंदी आवाज़ जवाब नहीं दे रही। कैप्शन चालू रहेंगे।",
-    "This device's voice isn't answering. The captions stay on.": "इस डिवाइस की आवाज़ जवाब नहीं दे रही। कैप्शन चालू रहेंगे।",
-    "Asha speaks with your device's own computer voice.": "आशा आपके डिवाइस की अपनी कंप्यूटर आवाज़ में बोलती है।"
+    "Full screen": "पूरी स्क्रीन", "Playback speed": "रफ़्तार"
   };
 
   /* ---------- helpers ---------- */
@@ -167,7 +162,7 @@
         spot = $("gdSpot"), guide = $("gdGuide"), asha = $("gdAsha"), bubble = $("gdBubble"), lineEl = $("gdLine"),
         caption = $("gdCaption"), ffEl = $("gdFF"), pausedEl = $("gdPaused"), card = $("gdCard"), flashEl = $("gdFlash"),
         poster = $("gdPoster"), endEl = $("gdEnd"), track = $("gdTrack"), timeEl = $("gdTime"), playBtn = $("gdPlay"),
-        speedBtn = $("gdSpeed"), voiceBtn = $("gdVoice"), toast = $("gdToast"), live = $("gdLive");
+        speedBtn = $("gdSpeed"), live = $("gdLive");
 
   /* ---------- Asha (drawn here so the page stays light) ---------- */
   asha.innerHTML = `<svg class="asha-svg" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
@@ -241,9 +236,9 @@
   const firstFrame = ch => { const b = BEATS.slice(CH_START[ch] + 1).find(x => x.ch === ch && (x.play || x.at != null)); return b ? (b.play ? b.play[0] : b.at) : 0; };
 
   /* ---------- state ---------- */
-  let i = -1, playing = false, started = false, ended = false, speed = 1, voiceOn = false;
+  let i = -1, playing = false, started = false, ended = false, speed = 1;
   let bt = 0, ready = false, token = 0, loadedCh = -1, side = "right", compact = false, autoPaused = false, userStopped = false;
-  let say = null, raf = 0, last = 0, startOffset = 0, talkTimer = 0, walkTimer = 0, toastTimer = 0;
+  let say = null, raf = 0, last = 0, startOffset = 0, talkTimer = 0, walkTimer = 0;
 
   /* ---------- chapters and progress ---------- */
   const chapsEl = $("gdChaps");
@@ -401,12 +396,9 @@
     $("gdFFRate").textContent = "⏭"; $("gdFFText").textContent = t("Skipping ahead");
     ffEl.classList.add("skip"); ffEl.hidden = false;
   }
-  function notice(msg) {
-    toast.textContent = msg; toast.hidden = false; toast.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.classList.remove("show"); toast.hidden = true; }, 4200);
-  }
 
-  /* ---------- lines, words and voice ---------- */
+
+  /* ---------- lines and words ---------- */
   function setLine(text) {
     lineEl.textContent = "";
     const spans = [], starts = []; let pos = 0;
@@ -418,7 +410,7 @@
       pos += part.length;
     }
     caption.textContent = text;
-    return { text, spans, starts, lit: 0, charPos: 0, done: false, voice: false, utter: null, hold: 0 };
+    return { text, spans, starts, lit: 0, done: false };
   }
   function lightWords(s, n) {
     n = Math.min(n, s.spans.length);
@@ -428,112 +420,19 @@
   function showBubble() { bubble.hidden = false; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); }
   function hideBubble() { bubble.hidden = true; }
 
-  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
-  let voices = [];
-  const loadVoices = () => { try { voices = synth.getVoices(); } catch (e) { voices = []; } };
-  if (synth) { loadVoices(); if (synth.addEventListener) synth.addEventListener("voiceschanged", loadVoices); }
-  const FEMALE = /female|woman|lekha|veena|heera|neerja|swara|kalpana|aditi|raveena|priya|isha|ananya|samantha|karen|moira|tessa|fiona|victoria|zira|aria|jenny|sonia|libby|natasha|susan|serena|हिन्दी/i;
-  const MALE = /\b(male|rishi|ravi|hemant|prabhat|madhur|daniel|alex|fred|tom|aaron|arthur|oliver|george|ryan|guy|david|mark)\b/i;
-  // A voice on the device itself is preferred: online voices (often the only Hindi one on Windows
-  // and phones) skip a line said straight after another is stopped, and stop after about 15 seconds.
-  function pickVoice(lang) {
-    const prefs = lang === "hi" ? ["hi-in", "hi"] : ["en-in", "en-gb", "en-us", "en-au", "en"];
-    const of = p => voices.filter(v => v.lang.replace("_", "-").toLowerCase().startsWith(p));
-    const tests = [x => FEMALE.test(x.name) && !MALE.test(x.name), x => !MALE.test(x.name)];
-    for (const local of [true, false]) for (const ok of tests) for (const p of prefs) {
-      const v = of(p).find(x => !!x.localService === local && ok(x)); if (v) return v;
-    }
-    return null;
-  }
-  // Short pieces, cut after a full stop, danda, comma or colon, so no single piece runs past the
-  // online voices' time limit. Each piece keeps its place in the line for the word highlighting.
-  function pieces(text, base) {
-    const out = []; let start = 0;
-    const re = /[.!?।:;,]+\s+/g; let m;
-    while ((m = re.exec(text))) {
-      const end = m.index + m[0].length;
-      if (end - start >= 60 || /[.!?।]/.test(m[0])) { out.push([start, end]); start = end; }
-    }
-    if (start < text.length) out.push([start, text.length]);
-    return out.map(([a, b]) => ({ text: text.slice(a, b), at: base + a })).filter(x => x.text.trim());
-  }
-  let voiceFailed = false;
-  function speak(s, from) {
-    if (!synth || !voiceOn || voiceFailed) return false;
-    const lang = isHi() ? "hi" : "en", v = pickVoice(lang);
-    if (!v) {
-      notice(t(lang === "hi" ? "This device has no Hindi voice. The captions stay on." : "This device has no voice. The captions stay on."));
-      return false;
-    }
-    const id = {}, list = pieces(s.text.slice(from), from), rate = { 1: 1, 1.5: 1.3, 2: 1.6 }[speed] || 1;
-    let k = 0, tries = 0;
-    s.utter = id; s.started = false;
-    synth.cancel();
-    const sayPiece = () => {
-      if (s.utter !== id) return;
-      const piece = list[k], u = new SpeechSynthesisUtterance(piece.text);
-      u.voice = v; u.lang = v.lang; u.pitch = 1.06; u.rate = rate;
-      u.onstart = () => { if (s.utter === id) s.started = true; };
-      u.onboundary = e => {
-        if (s.utter !== id || (e.name && e.name !== "word")) return;
-        s.charPos = piece.at + e.charIndex;
-        let n = 0; while (n < s.starts.length && s.starts[n] <= s.charPos) n++;
-        lightWords(s, n);
-      };
-      u.onend = () => {
-        if (s.utter !== id) return;
-        s.charPos = piece.at + piece.text.length;
-        let n = 0; while (n < s.starts.length && s.starts[n] < s.charPos) n++;
-        lightWords(s, n);
-        if (++k < list.length) sayPiece();
-        else { s.done = true; s.utter = null; lightWords(s, s.spans.length); talk(false); }
-      };
-      u.onerror = e => {
-        if (s.utter !== id || e.error === "interrupted" || e.error === "canceled") return;
-        giveUp(s);
-      };
-      s.keep = u;                                   // held, or some browsers drop it half-way
-      synth.speak(u);
-    };
-    // Starting straight after cancel() is where some browsers skip the line, so wait a moment,
-    // and if it still hasn't started, try once more, then carry on with captions only.
-    const begin = () => {
-      if (s.utter !== id) return;
-      if (synth.paused) synth.resume();
-      sayPiece();
-      setTimeout(() => {
-        if (s.utter !== id || s.started || s.done) return;
-        if (++tries < 2) { synth.cancel(); setTimeout(begin, 250); }
-        else giveUp(s);
-      }, 2500);
-    };
-    setTimeout(begin, 150);
-    return true;
-  }
-  // The voice didn't start: the line goes on as captions, and the rest of the demo stays silent
-  function giveUp(s) {
-    s.utter = null; s.voice = false; s.fresh = false;
-    synth.cancel();
-    if (!voiceFailed) {
-      voiceFailed = true;
-      notice(t(isHi() ? "This device's Hindi voice isn't answering. The captions stay on." : "This device's voice isn't answering. The captions stay on."));
-    }
-  }
-  function stopVoice() { if (say) say.utter = null; if (synth) synth.cancel(); }
-  const wordStart = (s, c) => { let st = 0; for (const x of s.starts) { if (x <= c) st = x; else break; } return st; };
 
   function startSay(b) {
     const text = isHi() && b.hi ? b.hi : b.say;
     say = setLine(text);
     showBubble();
     live.textContent = text;
-    if (playing) { say.voice = speak(say, 0); talk(true); }
+    if (playing) talk(true);
     else { lightWords(say, say.spans.length); say.fresh = true; }
   }
 
   /* ---------- running the beats ---------- */
   function go(k, offset) {
-    stopVoice(); talk(false);
+    talk(false);
     i = clamp(k, 0, BEATS.length - 1); startOffset = offset || 0;
     enter();
   }
@@ -579,7 +478,7 @@
   }
   function next() { if (i < BEATS.length - 1) go(i + 1); else finish(); }
   function finish() {
-    playing = false; ended = true; stopVoice(); talk(false); video.pause();
+    playing = false; ended = true; talk(false); video.pause();
     wave(true); endEl.hidden = false; endEl.classList.remove("show"); void endEl.offsetWidth; endEl.classList.add("show");
     setPlayUI(); renderProgress();
   }
@@ -595,15 +494,10 @@
     if (b.type === "title" || b.type === "cut") { if (bt * speed >= b.est) next(); return; }
     // say / outro
     const dur = b.est / speed;
-    if (say.voice) {
-      if (!say.done && bt > dur * 2.5 + 4000) say.done = true;     // a voice that never finishes
-      if (say.done) { if (!say.hold) say.hold = bt; if (bt - say.hold > 450) { if (b.type === "outro") finish(); else next(); } }
-    } else {
-      const talkFor = Math.min(dur - 700 / speed, say.spans.length * 270 / speed);
-      lightWords(say, Math.ceil(say.spans.length * clamp(bt / talkFor, 0, 1)));
-      if (bt >= talkFor && asha.classList.contains("talking")) talk(false);
-      if (bt >= dur) { if (b.type === "outro") finish(); else next(); }
-    }
+    const talkFor = Math.min(dur - 700 / speed, say.spans.length * 270 / speed);
+    lightWords(say, Math.ceil(say.spans.length * clamp(bt / talkFor, 0, 1)));
+    if (bt >= talkFor && asha.classList.contains("talking")) talk(false);
+    if (bt >= dur) { if (b.type === "outro") finish(); else next(); }
   }
   function frame(now) {
     const dt = Math.min(120, now - last); last = now;
@@ -632,14 +526,13 @@
     if (b.type === "play") video.play().catch(() => {});
     if ((b.type === "say" || b.type === "outro") && say && !say.done) {
       if (say.fresh) { bt = 0; startSay(b); return; }
-      if (voiceOn) say.voice = speak(say, wordStart(say, say.charPos)) || say.voice;
       talk(true);
     }
   }
   function pause(auto) {
     if (!playing) return;
     playing = false; autoPaused = !!auto; if (!auto) userStopped = true;
-    video.pause(); stopVoice(); talk(false); setPlayUI();
+    video.pause(); talk(false); setPlayUI();
   }
   function toggle() { playing ? pause() : play(); }
   function jump(k, offset) {
@@ -672,19 +565,7 @@
     speedBtn.textContent = `${speed}×`;
     const b = BEATS[i];
     if (b && b.type === "play") { video.playbackRate = Math.min(16, b.rate * speed); showFF(b); }
-    if (b && say && say.voice && !say.done && playing) say.voice = speak(say, wordStart(say, say.charPos));
     renderProgress();
-  });
-  voiceBtn.addEventListener("click", () => {
-    if (!synth) { notice(t("This device has no voice. The captions stay on.")); return; }
-    voiceOn = !voiceOn;
-    if (voiceOn) voiceFailed = false;
-    voiceBtn.setAttribute("aria-pressed", String(voiceOn));
-    voiceBtn.querySelector("span").textContent = t(voiceOn ? "Voice on" : "Voice off");
-    if (voiceOn) notice(t("Asha speaks with your device's own computer voice."));
-    if (!say || say.done) return;
-    if (voiceOn && playing) { say.voice = speak(say, wordStart(say, say.charPos)); talk(true); }
-    else if (!voiceOn) { stopVoice(); say.voice = false; }
   });
   $("gdFull").addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -700,7 +581,6 @@
     if ((e.key === " " || e.key === "k") && !(onButton && e.key === " ")) { e.preventDefault(); toggle(); }
     else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-    else if (e.key === "m") voiceBtn.click();
     else if (e.key === "f") $("gdFull").click();
   });
 
@@ -720,7 +600,6 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); });
   function relabel() {
     buildChapters(); renderProgress(); setPlayUI();
-    voiceBtn.querySelector("span").textContent = t(voiceOn ? "Voice on" : "Voice off");
     if (!started) { say = setLine(isHi() ? HELLO.hi : HELLO.say); lightWords(say, say.spans.length); }
     else if (say && i >= 0 && BEATS[i].say) { const b = BEATS[i]; say = setLine(isHi() && b.hi ? b.hi : b.say); lightWords(say, say.spans.length); say.done = true; }
   }
