@@ -139,6 +139,9 @@
 .gd-end .btn-line { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .3); }
 .gd-end .btn-line:hover { background: rgba(255, 255, 255, .18); }
 
+.gd-toast { position: absolute; z-index: 9; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 80%; padding: 9px 16px; border-radius: 12px;
+            background: rgba(6, 15, 34, .88); color: #fff; font-size: 13.5px; text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.gd-toast.show { opacity: 1; }
 
 /* ---------- Asha ---------- */
 .gd-guide { position: absolute; z-index: 9; bottom: 0; left: 1%; width: 30%; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none;
@@ -198,6 +201,9 @@
 .gd-pill { height: 36px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; font: 700 13px var(--font); }
 .gd-pill svg { width: 16px; height: 16px; }
 .gd-pill[aria-pressed="true"] { background: rgba(15, 181, 166, .2); border-color: rgba(15, 181, 166, .6); color: #7ff0e4; }
+.gd-pill.gd-nudge { animation: gdnudge 1.6s ease-in-out infinite; }
+@keyframes gdnudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(15, 181, 166, .6); } 50% { box-shadow: 0 0 0 7px rgba(15, 181, 166, 0); } }
+@media (prefers-reduced-motion: reduce) { .gd-pill.gd-nudge { animation: none; } }
 #gdSpeed { min-width: 50px; justify-content: center; }
 .gd-caption { display: none; }
 

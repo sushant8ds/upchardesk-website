@@ -909,5 +909,6 @@ window.TENVURA_HI = {
 "Playback speed": "रफ़्तार",
 "Full screen": "पूरी स्क्रीन",
 "Back": "पीछे",
-"Asha is a cartoon guide. The screens are real recordings of the demo software, sped up in places, and every patient and amount is made up.": "आशा एक कार्टून गाइड है। स्क्रीन डेमो सॉफ़्टवेयर की असली रिकॉर्डिंग हैं, कहीं-कहीं तेज़ की गई हैं, और हर मरीज़ और रक़म काल्पनिक है।"
+"Asha is a cartoon guide. The screens are real recordings of the demo software, sped up in places, and every patient and amount is made up. Her voice is your device's own computer voice. It starts after your first tap or click, and the Voice button turns it off.": "आशा एक कार्टून गाइड है। स्क्रीन डेमो सॉफ़्टवेयर की असली रिकॉर्डिंग हैं, कहीं-कहीं तेज़ की गई हैं, और हर मरीज़ और रक़म काल्पनिक है। उसकी आवाज़ आपके डिवाइस की अपनी कंप्यूटर आवाज़ है। यह आपके पहले टैप या क्लिक के बाद शुरू होती है, और आवाज़ वाला बटन इसे बंद करता है।",
+"Tap for sound": "आवाज़ के लिए टैप करें"
 };
