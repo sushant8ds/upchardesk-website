@@ -27,7 +27,7 @@ TOP = about[about.index("<style>html,body{margin:0}</style>"):about.index('<main
 TOP = TOP.replace('<a href="/about/" class="active" aria-current="page">About us</a>', '<a href="/about/">About us</a>')
 FOOT = about[about.index("</main>") + len("</main>"):]
 
-FONT = "https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap"
+FONT = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
 ORG_ID = BASE + "/#organization"
 AUTHOR = {"@type": "Organization", "name": "Tenvura team", "url": BASE + "/about/#team"}
 AREAS = ("Lucknow, and the districts around Kushinagar in eastern Uttar Pradesh and western Bihar, "
@@ -63,7 +63,7 @@ def head(title, desc, url, graph, og_type="website", lang="en", alt=""):
 <meta property="og:description" content="{d}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="{"hi_IN" if lang == "hi" else "en_IN"}">
-<meta name="theme-color" content="#222c7d">
+<meta name="theme-color" content="#0b1b3a">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/img/share-card.png">
 <meta property="og:image:width" content="1200">

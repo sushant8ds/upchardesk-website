@@ -13,11 +13,11 @@
   // Button style for pages that don't load site.css (the video tours)
   const css = document.createElement("style");
   css.textContent = `
-    .lang-btn{font:700 14px var(--font,"Nunito Sans",system-ui,sans-serif);color:#222c7d;background:#fff;border:1px solid #e2e6ee;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
-    .lang-btn:hover{border-color:#14b2e6;color:#0c7fa6}
+    .lang-btn{font:600 14px var(--font,"Inter",system-ui,sans-serif);color:#0b1b3a;background:#fff;border:1px solid #e4e8f1;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+    .lang-btn:hover{border-color:#2457f5;color:#1a44c9}
     @media (max-width:520px){.lang-btn{padding:6px 9px;font-size:13px}}
-    html[lang="hi"]{--font:"Nunito Sans","Hind",system-ui,sans-serif}
-    html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea{font-family:"Nunito Sans","Hind",system-ui,sans-serif}
+    html[lang="hi"]{--font:"Inter","Hind",system-ui,sans-serif}
+    html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input,html[lang="hi"] select,html[lang="hi"] textarea{font-family:"Inter","Hind",system-ui,sans-serif}
     html.hi-wait body{visibility:hidden}`;
   document.head.appendChild(css);
 
@@ -84,7 +84,7 @@
       document.head.appendChild(f);
     }
     if (window.TENVURA_HI) { DICT = window.TENVURA_HI; done(); return; }
-    const s = document.createElement("script"); s.src = "/assets/i18n-hi.js?v=2";
+    const s = document.createElement("script"); s.src = "/assets/i18n-hi.js?v=3";
     s.onload = () => { DICT = window.TENVURA_HI || {}; done(); };
     s.onerror = () => done(new Error("load"));
     document.head.appendChild(s);
