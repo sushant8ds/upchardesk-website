@@ -24,7 +24,7 @@ const CONFIG = {
   numbers: [                           // only numbers you can prove
     { value: "1", label: "hospital live, in daily use" },
     { value: "2", label: "editions: hospital and dental" },
-    { value: "900+", label: "automatic checks before every update" }
+    { value: "1,200+", label: "automatic checks before each hospital update" }
   ],
   team: [                              // photo: a file published with the page ("img/...") or a web address ("https://...")
     { name: "P.C. Tiwari", role: "Founder & Owner", qual: "", about: "Leads the company and its work with hospitals and clinics.", photo: "/img/team-pc.webp" },
@@ -326,4 +326,100 @@ if ($("calc")) {
     });
   }
   update();
+}
+
+
+/* ---- 2026-12 redesign: motion ---- */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Header gains a line and shadow once the page scrolls
+{
+  const top = document.querySelector(".top");
+  if (top) {
+    const onScroll = () => top.classList.toggle("scrolled", scrollY > 8);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+}
+
+// Sections rise in as they come into view
+{
+  const items = document.querySelectorAll("[data-reveal]");
+  if (items.length) {
+    if (calm || !("IntersectionObserver" in window)) items.forEach(el => el.classList.add("in"));
+    else {
+      const seen = new IntersectionObserver(entries => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      items.forEach(el => seen.observe(el));
+    }
+  }
+}
+
+// Home hero: the product screenshot starts tilted back and flattens as the page scrolls
+if ($("heroFrame") && !calm) {
+  const frame = $("heroFrame");
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = frame.getBoundingClientRect();
+    const start = innerHeight * 0.95, end = innerHeight * 0.25;     // fully flat once its top is a quarter down the screen
+    const t = Math.min(1, Math.max(0, (r.top - end) / (start - end)));
+    frame.style.setProperty("--tilt", t.toFixed(3));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update); update();
+}
+
+// Numbers count up once, when they come into view ("1,200+" keeps its comma and plus)
+if ($("stats") && !calm && "IntersectionObserver" in window) {
+  const nums = [...$("stats").querySelectorAll(".stat b")].map(b => {
+    const m = b.textContent.trim().match(/^([^\d]*)([\d,]+)(.*)$/);
+    return m ? { b, pre: m[1], n: Number(m[2].replace(/,/g, "")), post: m[3], comma: m[2].includes(",") } : null;
+  }).filter(Boolean);
+  const fmt = (x, comma) => comma ? Math.round(x).toLocaleString("en-IN") : String(Math.round(x));
+  const run = () => {
+    const t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      for (const x of nums) x.b.textContent = x.pre + fmt(x.n * e, x.comma) + x.post;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const watch = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { watch.disconnect(); run(); } }, { threshold: 0.4 });
+  watch.observe($("stats"));
+}
+
+// Home screens tour: tabs, moving on by themselves every 6 seconds while in view, until someone picks one
+if ($("tour")) {
+  const tour = $("tour"), tabs = [...tour.querySelectorAll('[role="tab"]')];
+  let current = 0, timer = 0, visible = false, stopped = calm;
+  const show = (i, focus) => {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => {
+      const on = k === current, panel = $(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      panel.hidden = !on; panel.classList.toggle("show", on);
+    });
+    if (focus) tabs[current].focus();
+    schedule();
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    tour.classList.toggle("stopped", stopped);
+    tour.classList.remove("playing");
+    if (stopped || !visible) return;
+    void tour.offsetWidth;                       // restart the progress bar
+    tour.classList.add("playing");
+    timer = setTimeout(() => show(current + 1), 6000);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { stopped = true; show(i); });
+    t.addEventListener("keydown", e => {
+      const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!n) return;
+      e.preventDefault(); stopped = true; show(current + n, true);
+    });
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(tour);
+  show(0);
 }
