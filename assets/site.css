@@ -1408,3 +1408,74 @@
   .article .cta .btn { margin: 4px 6px 4px 0; }
   .cta-band .wrap { max-width: 1160px; }
   .sol-tabs .tab-long { margin-left: -8px; }
+
+  /* =====================================================================================
+     2026-12 redesign, step 3: motion on every page (not only the home page).
+     Page tops come in piece by piece, the blue words shimmer, the card beside the text
+     floats and leans towards the mouse, sections rise in as they scroll into view
+     (site.js picks them), cards light up under the mouse, and a thin line shows how far
+     down the page you are. Everything here is switched off for "reduce motion".
+     ===================================================================================== */
+
+  /* Page top: each line of text arrives in turn; the heading comes into focus */
+  .page-hero .ph-copy > * { opacity: 1; transform: none; animation: hrise .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  .page-hero .ph-copy > :nth-child(2) { --i: 1; } .page-hero .ph-copy > :nth-child(3) { --i: 2; }
+  .page-hero .ph-copy > :nth-child(4) { --i: 3; } .page-hero .ph-copy > :nth-child(5) { --i: 4; } .page-hero .ph-copy > :nth-child(6) { --i: 5; }
+  /* The heading and the paragraph stay visible from the first frame (Google times the page by them) */
+  .page-hero .ph-copy > h1 { animation: phfocus 1.1s var(--ease) both; animation-delay: 80ms; }
+  .page-hero .ph-copy > .lead { animation-name: hrise-only; }
+  @keyframes phfocus { from { transform: translateY(22px); filter: blur(7px); } to { transform: none; filter: none; } }
+
+  /* Blue words: a slow shimmer */
+  .h-grad { background-image: linear-gradient(92deg, #2457f5 0%, #3b6dff 25%, #0fb5a6 50%, #3b6dff 75%, #2457f5 100%); background-size: 200% 100%;
+            animation: gradflow 7s ease-in-out infinite alternate; }
+  @keyframes gradflow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+  /* The card beside the text: floats gently and leans towards the mouse (--rx/--ry from site.js) */
+  .page-hero .ph-side:not(.sol-picks) > *, .page-hero .ph-brand-card, .page-hero .ph-shot { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease); }
+  .page-hero .ph-side > .glass, .page-hero .ph-side > .launch, .page-hero .ph-brand-card { animation: floaty 7s ease-in-out 1.6s infinite; }
+  .page-hero .sol-pick { animation: slidein .9s var(--ease) backwards; }
+  .page-hero .sol-pick:nth-child(1) { animation-delay: .45s; } .page-hero .sol-pick:nth-child(2) { animation-delay: .58s; } .page-hero .sol-pick:nth-child(3) { animation-delay: .71s; }
+  .page-hero .ph-brand-card { animation: floaty 7s ease-in-out 1.6s infinite, hstage 1.1s var(--ease) .25s backwards; }
+  .page-hero .ph-brand .hv-badge-a, .page-hero .ph-brand .hv-badge-b { animation: hrise .8s var(--ease) both, floaty 5.5s ease-in-out 1.8s infinite; }
+  .page-hero .ph-brand .hv-badge-a { animation-delay: .7s, 1.8s; } .page-hero .ph-brand .hv-badge-b { animation-delay: .9s, 2.2s; }
+  /* Features: the screens behind drift at their own pace as the page scrolls (--py from site.js) */
+  .page-hero .ph-shot-back { translate: 0 calc(var(--py, 0) * -36px); }
+  .page-hero .ph-shot-phone { translate: 0 calc(var(--py, 0) * -70px); }
+
+  /* A glow in the page top that follows the mouse */
+  .h-glow.g3 { width: 420px; height: 420px; left: 0; top: 0; margin: -210px 0 0 -210px; opacity: 0; transition: opacity .6s;
+               background: radial-gradient(closest-side, rgba(59, 109, 255, .16), rgba(59, 109, 255, 0)); transform: translate(var(--gx, 50vw), var(--gy, 200px)); }
+  .page-hero:hover .h-glow.g3 { opacity: 1; }
+
+  /* Sections rise in: up (default), from the left or right, or growing a little */
+  html.js [data-reveal="left"]:not(.in) { transform: translateX(-36px); }
+  html.js [data-reveal="right"]:not(.in) { transform: translateX(36px); }
+  html.js [data-reveal="zoom"]:not(.in) { transform: translateY(26px) scale(.96); }
+  /* Section headings draw a short line under themselves as they arrive */
+  .head h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 14px; border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--teal));
+                    transform-origin: left; transition: transform .9s var(--ease) .35s; }
+  html.js .head[data-reveal]:not(.in) h2::after { transform: scaleX(0); }
+  .cta-band .head h2::after, .tinted .head.center h2::after { margin-inline: auto; }
+
+  /* Cards light up where the mouse is (--mx/--my from site.js) */
+  .lit { background-image: radial-gradient(380px circle at var(--mx, -400px) var(--my, -400px), rgba(36, 87, 245, .075), transparent 60%); }
+
+  /* Buttons: a soft light passes over the main button when you point at it */
+  .btn-sky { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-sky::before { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 50%; z-index: -1; pointer-events: none;
+                     background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .32), transparent); transform: skewX(-20deg); transition: left 0s; }
+  .btn-sky:hover::before { left: 130%; transition: left .75s var(--ease); }
+
+  /* How far down the page you are */
+  .scroll-line { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 11; pointer-events: none;
+                 background: linear-gradient(90deg, var(--blue), var(--teal)); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+  @media (hover: none) { .page-hero .ph-side:not(.sol-picks) > *, .page-hero .ph-brand-card, .page-hero .ph-shot { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero .ph-copy > *, .page-hero .ph-copy > h1, .h-grad, .page-hero .ph-side > *, .page-hero .ph-brand-card,
+    .page-hero .sol-pick, .page-hero .ph-brand .hv-badge-a, .page-hero .ph-brand .hv-badge-b { animation: none !important; opacity: 1; transform: none; filter: none; }
+    .h-glow.g3, .scroll-line { display: none; }
+    .page-hero .ph-shot-back, .page-hero .ph-shot-phone { translate: none; }
+    .btn-sky::before { display: none; }
+  }

@@ -423,3 +423,116 @@ if ($("tour")) {
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(tour);
   show(0);
 }
+
+/* ---- 2026-12 redesign, step 3: motion on every page ---- */
+{
+  document.documentElement.classList.add("js");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Sections rise in as they scroll into view. Only blocks below the first screen are picked,
+  // so nothing that is already showing blinks. The home page marks its own (data-reveal).
+  if (!calm && "IntersectionObserver" in window) {
+    const GROUPS = [
+      [".section .head, .cta-band .wrap > *", "up"],
+      [".feature, .value, .incl > div, .flow-week, .examples > div, .post-card, .try-col, .screens > *, .member, .edition, .why > div, .faq details, .contact-list > *, .seal", "up", true],
+      [".article > h2, .article > p, .article > ul, .article > ol, .article > .faq, .article > .cta, .article > .related", "up"],
+      [".article .shot, .sol-shots, .calc, .gd, table.addons, .flow", "zoom"],
+      [".two > :first-child", "left"], [".two > :last-child", "right"]
+    ];
+    const below = innerHeight * 0.92, picked = [];
+    for (const [sel, kind, stagger] of GROUPS) {
+      const count = new Map();
+      document.querySelectorAll(sel).forEach(el => {
+        if (el.closest(".page-hero, [data-reveal]") || el.querySelector("[data-reveal]")) return;
+        const r = el.getBoundingClientRect();
+        if (!r.height || r.top < below) return;
+        el.dataset.reveal = kind; el.dataset.auto = "";
+        if (stagger) { const n = count.get(el.parentElement) || 0; count.set(el.parentElement, n + 1); el.style.setProperty("--d", Math.min(n, 5)); }
+        picked.push(el);
+      });
+    }
+    const seen = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target; seen.unobserve(el); el.classList.add("in");
+        // Once it has arrived, hand the block back to its own hover effects
+        setTimeout(() => { el.removeAttribute("data-reveal"); el.removeAttribute("data-auto"); el.classList.remove("in"); el.style.removeProperty("--d"); },
+                   1400 + (parseFloat(el.style.getPropertyValue("--d")) || 0) * 90);
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    picked.forEach(el => seen.observe(el));
+  }
+
+  // Page top: the card beside the text leans towards the mouse, and a soft glow follows it
+  const hero = document.querySelector(".page-hero");
+  if (hero && fine && !calm) {
+    const lean = hero.querySelectorAll(".ph-side:not(.sol-picks) > *, .ph-brand-card, .ph-shot");
+    const bg = hero.querySelector(".h-hero-bg");
+    let glow = null, raf = 0, last = null;
+    if (bg) { glow = document.createElement("span"); glow.className = "h-glow g3"; glow.setAttribute("aria-hidden", "true"); bg.appendChild(glow); }
+    hero.addEventListener("pointermove", e => {
+      last = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = hero.getBoundingClientRect();
+        const x = (last.clientX - r.left) / r.width - .5, y = (last.clientY - r.top) / r.height - .5;
+        lean.forEach(el => { el.style.setProperty("--ry", `${(x * 7).toFixed(2)}deg`); el.style.setProperty("--rx", `${(-y * 5).toFixed(2)}deg`); });
+        if (glow) { glow.style.setProperty("--gx", `${(last.clientX - r.left).toFixed(0)}px`); glow.style.setProperty("--gy", `${(last.clientY - r.top).toFixed(0)}px`); }
+      });
+    });
+    hero.addEventListener("pointerleave", () => lean.forEach(el => { el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", "0deg"); }));
+  }
+
+  // Features page top: the screens behind move at their own pace as the page scrolls
+  const shot = hero && hero.querySelector(".ph-shot");
+  if (shot && !calm) {
+    let queued = false;
+    const set = () => { queued = false; shot.style.setProperty("--py", Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))).toFixed(3)); };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(set); } }, { passive: true });
+    set();
+  }
+
+  // Cards light up where the mouse is
+  if (fine && !calm) {
+    document.querySelectorAll(".feature, .value, .try-col, .post-card, .incl > div, .flow-week, .examples > div, .contact-list > *, .seal, .launch")
+      .forEach(el => el.classList.add("lit"));
+    document.addEventListener("pointermove", e => {
+      const c = e.target.closest && e.target.closest(".lit"); if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`); c.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
+    }, { passive: true });
+    document.addEventListener("pointerout", e => {
+      const c = e.target.closest && e.target.closest(".lit");
+      if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty("--mx"); c.style.removeProperty("--my"); }
+    });
+  }
+
+  // The price in the pricing card counts up once ("₹1,200" keeps its sign and comma)
+  const amount = document.querySelector(".page-hero .price-card .amount");
+  const node = amount && [...amount.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue));
+  if (node && !calm) {
+    const text = node.nodeValue, m = text.match(/^(\D*)([\d,]+)(.*)$/s);
+    const goal = m ? parseInt(m[2].replace(/,/g, ""), 10) : 0;
+    if (goal > 0) {
+      const show = v => { node.nodeValue = m[1] + Math.round(v).toLocaleString("en-IN") + m[3]; };
+      show(0);
+      setTimeout(() => {
+        const t0 = performance.now();
+        const tick = now => { const k = Math.min(1, (now - t0) / 1100); show(goal * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); else node.nodeValue = text; };
+        requestAnimationFrame(tick);
+      }, 500);
+    }
+  }
+
+  // A thin line at the very top shows how far down the page you are
+  if (!calm) {
+    const line = document.createElement("div");
+    line.className = "scroll-line"; line.setAttribute("aria-hidden", "true");
+    document.body.appendChild(line);
+    let queued = false;
+    const set = () => { queued = false; const max = document.documentElement.scrollHeight - innerHeight; line.style.setProperty("--p", max > 300 ? (scrollY / max).toFixed(4) : "0"); };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(set); } }, { passive: true });
+    addEventListener("resize", set); set();
+  }
+}
