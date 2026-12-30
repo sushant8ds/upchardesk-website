@@ -1582,3 +1582,10 @@
     html.js .tip { rotate: none; }
     html.js .h-editions.stack .h-edition { scale: none; } html.js .h-editions.stack .h-edition::after { display: none; }
   }
+
+  /* Kinds of healthcare: a photo instead of an icon */
+  .card-pic.photo { height: auto; aspect-ratio: 8 / 5; overflow: hidden; }
+  .card-pic.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .track .card:hover .photo img { transform: scale(1.05); }
+  .card-pic.photo .badge { z-index: 1; box-shadow: 0 2px 8px rgba(15, 27, 51, .18); }
+  @media (prefers-reduced-motion: reduce) { .card-pic.photo img { transition: none; } .track .card:hover .photo img { transform: none; } }
