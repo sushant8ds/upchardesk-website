@@ -1455,6 +1455,12 @@
   /* Sections rise in: up (default), from the left or right, or growing a little */
   html.js [data-reveal="left"]:not(.in) { translate: -40px 0; }
   html.js [data-reveal="right"]:not(.in) { translate: 40px 0; }
+  /* Stacked on narrow screens: rise instead of sliding in from the side, so nothing waits beyond the screen edge
+     (that made phones scroll sideways) */
+  @media (max-width: 860px) {
+    html.js [data-reveal="left"]:not(.in), html.js [data-reveal="right"]:not(.in) { translate: 0 48px; }
+    html.js [data-reveal="left"][data-from="above"]:not(.in), html.js [data-reveal="right"][data-from="above"]:not(.in) { translate: 0 -48px; }
+  }
   html.js [data-reveal="zoom"] { transition: opacity 1s var(--ease), translate 1.2s var(--ease), scale 1.2s var(--ease), transform .35s var(--ease), box-shadow .35s; }
   html.js [data-reveal="zoom"]:not(.in) { translate: 0 48px; scale: .93; }
   /* Section headings draw a short line under themselves as they arrive */
