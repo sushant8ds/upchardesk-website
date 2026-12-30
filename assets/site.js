@@ -12,6 +12,8 @@ const CONFIG = {
   city: "Lucknow, Uttar Pradesh",
   demoUrl: "/demo/open/",               // forwards to the live demo (its address is set in demo/open/index.html)
   tourUrl: "/tour/",
+  inbox: "",                           // website inbox: the Google Apps Script web app address ending in /exec
+                                       // (set-up: tools/inbox/Code.gs). Empty: the forms only open WhatsApp
   price: "₹1,200",
   company: {                           // from your registration certificate
     legalName: "Tenvura",              // e.g. "XYZ Healthtech Private Limited"
@@ -171,11 +173,95 @@ $("teamList").innerHTML = CONFIG.team.map(m => `
   </article>`).join("");
 }
 
-// Reviews: only real ones
-if ($("reviews")) {
-$("reviews").innerHTML = CONFIG.reviews.length
-  ? CONFIG.reviews.map(r => `<blockquote class="quote" style="margin:0"><div class="qmark">“</div><div style="color:var(--amber)">${"★".repeat(r.stars || 5)}</div><p>${esc(r.text)}</p><footer><b style="color:var(--ink)">${esc(r.name)}</b>, ${esc(r.place)}</footer></blockquote>`).join('<hr style="border:none;border-top:1px solid var(--line);margin:0">')
-  : `<div class="empty"><b>Be the first doctor to share feedback</b><span>We are collecting feedback from our first hospitals and doctors. Yours could be the first one here.</span></div>`;
+// Website inbox: forms are saved in our own Google Sheet, which also emails us (tools/inbox/Code.gs).
+// Without an inbox address the forms only open WhatsApp.
+const INBOX = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(CONFIG.inbox || "") ? CONFIG.inbox : "";
+function saveToInbox(data) {
+  if (!INBOX) return Promise.resolve(false);
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = setTimeout(() => ctrl && ctrl.abort(), 15000);
+  // Sent as plain text, so the browser sends it at once without first asking Google for permission
+  return fetch(INBOX, { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: ctrl ? ctrl.signal : undefined })
+    .then(r => (r.ok ? r.json() : null)).then(j => !!(j && j.ok)).catch(() => false)
+    .finally(() => clearTimeout(timer));
+}
+
+// Feedback shown on the website: only real feedback, each one allowed by its writer and approved by us.
+// It comes from the inbox (rows ticked "Show on website") and from CONFIG.reviews.
+const ROLE_LABELS = { "Doctor": "Doctor", "Staff": "Staff", "Hospital or clinic owner": "Hospital or clinic owner" };
+function loadSays() {
+  const own = (CONFIG.reviews || []).map(r => ({ name: r.name, role: r.role || "", place: r.place || "", rating: r.stars || 0, text: r.text }));
+  if (!INBOX) return Promise.resolve(own);
+  try {
+    const kept = JSON.parse(sessionStorage.getItem("tenvura-says") || "null");
+    if (kept && Date.now() - kept.t < 300000 && Array.isArray(kept.list)) return Promise.resolve(kept.list.concat(own));
+  } catch (e) { /* not kept in this browser */ }
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = setTimeout(() => ctrl && ctrl.abort(), 12000);
+  return fetch(INBOX, { signal: ctrl ? ctrl.signal : undefined })
+    .then(r => (r.ok ? r.json() : null))
+    .then(j => {
+      const list = (j && j.ok && Array.isArray(j.testimonials) ? j.testimonials : []).filter(t => t && typeof t.text === "string" && t.text.trim());
+      try { sessionStorage.setItem("tenvura-says", JSON.stringify({ t: Date.now(), list })); } catch (e) { /* not kept */ }
+      return list.concat(own);
+    })
+    .catch(() => own)
+    .finally(() => clearTimeout(timer));
+}
+function initials(name) {
+  const words = String(name).replace(/^(dr|mr|mrs|ms|shri|smt)\.?\s+/i, "").trim().split(/\s+/).filter(Boolean);
+  return words.slice(0, 2).map(w => Array.from(w)[0] || "").join("").toUpperCase();
+}
+function sayCard(t) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(t.rating)) || 0));
+  const name = String(t.name || "").trim(), place = String(t.place || "").trim(), role = ROLE_LABELS[t.role] || "";
+  const meta = [role ? `<span>${esc(role)}</span>` : "", place ? `<span translate="no">${esc(place)}</span>` : ""].filter(Boolean).join(", ");
+  return `<figure class="say">
+    ${n ? `<div class="say-stars" role="img" aria-label="Rated ${n} out of 5"><span>${"★".repeat(n)}</span><span class="off">${"★".repeat(5 - n)}</span></div>` : ""}
+    <blockquote translate="no"><p>${esc(t.text.trim())}</p></blockquote>
+    <figcaption>${name ? `<span class="say-av" aria-hidden="true" translate="no">${esc(initials(name))}</span>` : ""}<span class="say-who">${name ? `<b translate="no">${esc(name)}</b>` : ""}${meta ? `<span class="say-meta">${meta}</span>` : ""}</span></figcaption>
+  </figure>`;
+}
+function renderSays(list) {
+  // Home page: up to six cards; the section stays hidden until there is at least one
+  const home = $("says"), row = $("saysList");
+  if (home && row && list.length) {
+    row.innerHTML = list.slice(0, 6).map(sayCard).join("");
+    home.hidden = false;
+    const cards = [...row.children], head = home.querySelector(".h-head");
+    swipeRow(row);                                     // phones: a swipeable strip, like the other card rows
+    if (!calm) {
+      if (head) head.dataset.reveal = "up";
+      if (!row.dataset.reveal) cards.forEach((c, i) => { c.dataset.reveal = "up"; c.style.setProperty("--d", i % 3); });
+    }
+    revealer.watch([head, row, ...cards].filter(el => el && el.dataset.reveal));
+  }
+  // About page: all of it, four at first
+  const box = $("reviews");
+  if (!box) return;
+  box.removeAttribute("aria-busy");
+  if (!list.length) {
+    box.innerHTML = `<div class="empty"><b>Be the first to share feedback</b><span>We are collecting feedback from the doctors, staff and hospitals who use it. Yours could be the first one here.</span></div>`;
+    return;
+  }
+  const FIRST = 4;
+  box.innerHTML = `<div class="says">${list.map(sayCard).join("")}</div>` +
+    (list.length > FIRST ? `<button type="button" class="btn btn-line says-more">Show all ${list.length}</button>` : "");
+  const all = [...box.querySelectorAll(".say")];
+  all.slice(FIRST).forEach(c => { c.hidden = true; });
+  const more = box.querySelector(".says-more");
+  if (more) more.addEventListener("click", () => {
+    all.forEach(c => { c.hidden = false; });
+    more.remove();
+    all[FIRST].tabIndex = -1; all[FIRST].focus({ preventScroll: true });
+  });
+}
+if ($("says") || $("reviews")) {
+  if ($("reviews") && INBOX) {
+    $("reviews").setAttribute("aria-busy", "true");
+    $("reviews").innerHTML = `<div class="says-wait"><span class="sr-only">Loading feedback…</span><i></i><i></i><i></i><i></i></div>`;
+  }
+  loadSays().then(renderSays);             // runs after this whole file, so the motion helpers below are ready
 }
 
 // Contact details
@@ -209,43 +295,100 @@ $("companyDetails").innerHTML = rows.length
   : `<dt>Status</dt><dd>Company registration in progress</dd><dt>Based in</dt><dd>${esc(CONFIG.city)}</dd>`;
 }
 
-// Star rating (kept outside the block below: the feedback form reads it when it is sent)
+// Star rating (kept outside the form code: the feedback form reads it and resets it)
 let rating = 5;
-if ($("stars")) {
 const starsBox = $("stars");
 function drawStars() {
+  if (!starsBox) return;
   starsBox.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${n === rating}" aria-label="${n} star${n > 1 ? "s" : ""}" class="${n <= rating ? "on" : ""}" data-star="${n}">★</button>`).join("");
 }
-starsBox.addEventListener("click", e => { const b = e.target.closest("[data-star]"); if (b) { rating = Number(b.dataset.star); drawStars(); } });
-drawStars();
+if (starsBox) {
+  starsBox.addEventListener("click", e => { const b = e.target.closest("[data-star]"); if (b) { rating = Number(b.dataset.star); drawStars(); } });
+  drawStars();
 }
 
-// Forms open WhatsApp with the message written out
-function sendWhatsApp(text, errorEl) {
+// Forms: saved in the website inbox when it is set up. Without it, or if saving fails, WhatsApp opens
+// with the message written out.
+function sendWhatsApp(text, errorEl, lead, open = true) {
   const link = waLink(text);
-  if (!link) { errorEl.classList.toggle("ok", false); errorEl.textContent = "Our WhatsApp number is being added. Please try again soon."; return; }
+  errorEl.classList.remove("sent");
+  if (!link) { errorEl.classList.remove("ok"); errorEl.textContent = "Our WhatsApp number is being added. Please try again soon."; return; }
   // A real link always works, even where the page may not open windows by itself
   errorEl.classList.add("ok");
-  errorEl.innerHTML = 'Your message is ready. <a class="btn btn-sky" target="_blank" rel="noopener" href="' + esc(link) + '">Open WhatsApp to send</a>';
-  try { window.open(link, "_blank"); } catch (e) { /* the button above still works */ }
+  errorEl.innerHTML = `<span>${esc(lead || "Your message is ready.")}</span> <a class="btn btn-sky" target="_blank" rel="noopener" href="${esc(link)}">Open WhatsApp to send</a>`;
+  if (open) { try { window.open(link, "_blank"); } catch (e) { /* the button above still works */ } }
 }
-if ($("linkForm")) $("linkForm").addEventListener("submit", e => {
+function problem(el, text) { el.classList.remove("ok", "sent"); el.textContent = text; }
+function thanks(el, text, note, chat) {
+  el.classList.remove("ok"); el.classList.add("sent");
+  el.innerHTML = `<span class="tick" aria-hidden="true">✓</span><span class="sent-text"><b>${esc(text)}</b>${note ? `<span>${esc(note)}</span>` : ""}</span>` +
+    (chat ? `<a class="btn btn-line" target="_blank" rel="noopener" href="${esc(chat)}">Chat on WhatsApp now</a>` : "");
+}
+function busy(form, on) {
+  form.setAttribute("aria-busy", on ? "true" : "false");
+  const b = form.querySelector('button[type="submit"]');
+  if (!b) return;
+  if (on) { b.dataset.html = b.innerHTML; b.textContent = "Sending…"; }
+  else if (b.dataset.html != null) { b.innerHTML = b.dataset.html; delete b.dataset.html; }
+  b.disabled = on;
+}
+const sending = form => form.getAttribute("aria-busy") === "true";
+const robot = form => (form.elements.website ? form.elements.website.value : "");     // a box only robots fill in
+const mobile10 = v => {                    // "+91 98765 43210" and "098765 43210" both become 9876543210
+  let d = String(v).replace(/\D/g, "");
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2); else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  return d;
+};
+const FAILED = "It didn't go through. Please send it on WhatsApp:";
+
+if ($("linkForm")) $("linkForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const phone = $("lPhone").value.replace(/\D/g, ""), err = $("lError");
-  if (phone.length !== 10) { err.classList.toggle("ok", false); err.textContent = "Please enter a 10-digit mobile number."; return; }
-  sendWhatsApp(`Please send me the ${CONFIG.brand} demo link.\nMy mobile: ${$("lCode").value} ${phone}`, err);
+  const form = e.currentTarget, err = $("lError");
+  if (sending(form)) return;
+  const phone = mobile10($("lPhone").value), code = $("lCode").value;
+  if (phone.length !== 10) return problem(err, "Please enter a 10-digit mobile number.");
+  const wa = `Please send me the ${CONFIG.brand} demo link.\nMy mobile: ${code} ${phone}`;
+  if (!INBOX) return sendWhatsApp(wa, err);
+  busy(form, true); problem(err, "");
+  const ok = await saveToInbox({ type: "Demo link", mobile: `${code} ${phone}`, website: robot(form) });
+  busy(form, false);
+  if (!ok) return sendWhatsApp(wa, err, FAILED, false);
+  form.reset();
+  thanks(err, "Thank you! We will send the demo link to your WhatsApp soon.");
 });
-if ($("feedbackForm")) $("feedbackForm").addEventListener("submit", e => {
+if ($("feedbackForm")) $("feedbackForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const name = $("fbName").value.trim(), text = $("fbText").value.trim(), err = $("fbError");
-  if (!name || !text) { err.classList.toggle("ok", false); err.textContent = "Please add your name and your feedback."; return; }
-  sendWhatsApp(`Feedback for ${CONFIG.brand}\nName: ${name}\nHospital/clinic: ${$("fbPlace").value.trim() || "-"}\nRating: ${"★".repeat(rating)} (${rating}/5)\n\n${text}`, err);
+  const form = e.currentTarget, err = $("fbError");
+  if (sending(form)) return;
+  const name = $("fbName").value.trim(), text = $("fbText").value.trim(), place = $("fbPlace").value.trim();
+  const role = $("fbRole") ? $("fbRole").value : "", consent = !!($("fbConsent") && $("fbConsent").checked);
+  const phone = $("fbPhone") ? mobile10($("fbPhone").value) : "";
+  if (!name || !text) return problem(err, "Please add your name and your feedback.");
+  if (phone && phone.length !== 10) return problem(err, "Please enter a 10-digit mobile number, or leave it empty.");
+  const wa = `Feedback for ${CONFIG.brand}\nName: ${name}${role ? ` (${role})` : ""}\nHospital/clinic: ${place || "-"}\nRating: ${"★".repeat(rating)} (${rating}/5)\n\n${text}`;
+  if (!INBOX) return sendWhatsApp(wa, err);
+  busy(form, true); problem(err, "");
+  const ok = await saveToInbox({ type: "Feedback", name, role, place, mobile: phone ? "+91 " + phone : "", rating, message: text, consent, website: robot(form) });
+  busy(form, false);
+  if (!ok) return sendWhatsApp(wa, err, FAILED, false);
+  form.reset(); rating = 5; drawStars();
+  thanks(err, "Thank you! Your feedback has reached us.", consent ? "We will show it on this page after we read it." : "");
 });
-if ($("contactForm")) $("contactForm").addEventListener("submit", e => {
+if ($("contactForm")) $("contactForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const name = $("cName").value.trim(), phone = $("cPhone").value.replace(/\D/g, ""), err = $("cError");
-  if (!name || phone.length < 10) { err.classList.toggle("ok", false); err.textContent = "Please add your name and a 10-digit mobile number."; return; }
-  sendWhatsApp(`Demo request for ${CONFIG.brand}\nName: ${name}\nMobile: ${phone}\nHospital/clinic: ${$("cPlace").value.trim() || "-"} (${$("cType").value})\n${$("cMsg").value.trim()}`, err);
+  const form = e.currentTarget, err = $("cError");
+  if (sending(form)) return;
+  const name = $("cName").value.trim(), phone = mobile10($("cPhone").value);
+  if (!name || phone.length !== 10) return problem(err, "Please add your name and a 10-digit mobile number.");
+  const place = $("cPlace").value.trim(), kind = $("cType").value, msg = $("cMsg").value.trim();
+  const wa = `Demo request for ${CONFIG.brand}\nName: ${name}\nMobile: ${phone}\nHospital/clinic: ${place || "-"} (${kind})\n${msg}`;
+  if (!INBOX) return sendWhatsApp(wa, err);
+  busy(form, true); problem(err, "");
+  const ok = await saveToInbox({ type: "Call back", name, mobile: "+91 " + phone, place, placeType: kind, message: msg, website: robot(form) });
+  busy(form, false);
+  if (!ok) return sendWhatsApp(wa, err, FAILED, false);
+  form.reset();
+  thanks(err, "Thank you! We will call you back soon.", "", waLink(`Hello ${CONFIG.brand}, I just asked for a call back. My name is ${name}.`));
 });
 
 // Home hero: the screenshot tilts a little towards the mouse (skipped for reduced motion and touch screens)
@@ -430,6 +573,8 @@ if ($("tour")) {
   show(0);
 }
 
+let swipeRow = () => {};                  // set up in step 3 below; the feedback cards, loaded later, use it too
+
 /* ---- 2026-12 redesign, step 3: motion on every page ---- */
 {
   document.documentElement.classList.add("js");
@@ -438,8 +583,8 @@ if ($("tour")) {
   // Phones: some card rows become swipeable strips (layout in site.css). On a phone the strip rises in
   // as one block, and each card fades a little the further it sits from the front.
   const phone = matchMedia("(max-width: 640px)");
-  document.querySelectorAll(".h-bento, .values, .screens").forEach(row => {
-    if (row.children.length < 2) return;
+  swipeRow = row => {
+    if (row.children.length < 2 || row.classList.contains("swipe")) return;
     row.classList.add("swipe");
     const bar = document.createElement("div"); bar.className = "swipe-bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
     row.after(bar);
@@ -469,7 +614,8 @@ if ($("tour")) {
       row.querySelectorAll(":scope > [data-reveal]").forEach(c => c.removeAttribute("data-reveal"));
       if (!row.closest("[data-reveal]")) row.dataset.reveal = "up";
     }
-  });
+  };
+  document.querySelectorAll(".h-bento, .values, .screens").forEach(swipeRow);
 
   // Sections rise in as they scroll into view. Only blocks below the first screen are picked,
   // so nothing that is already showing blinks. The home page marks its own (data-reveal).

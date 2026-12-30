@@ -13,3 +13,14 @@ Hosted as a Render static site: publish directory `.`, no build command.
 - What changed for search engines, and why: `SEO-CHANGELOG.md`.
 
 One short, honest article a month (no made-up statistics or reviews) helps Google send visitors over time.
+
+## Website inbox (forms and feedback)
+
+The feedback, call-back and "get the demo link" forms save into a private Google Sheet, which also
+emails the owner. Feedback appears on the home and About pages only when the visitor ticked
+"may show" **and** the owner ticked "Show on website" in the sheet. Mobile numbers never reach the site.
+
+- Set-up and the sheet's code: `tools/inbox/Code.gs` (instructions at the top of the file).
+- The website reads the web app address from `CONFIG.inbox` in `assets/site.js`. Left empty, the forms
+  only open WhatsApp, as before.
+- Note for build order: run `tools/build_pages.py` first, then `tools/site_parts.py`.

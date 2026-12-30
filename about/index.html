@@ -123,23 +123,29 @@
 
   <section class="section" id="feedback" aria-labelledby="feedback-title">
     <div class="wrap">
-      <div class="head"><div><h2 id="feedback-title">What doctors have to say</h2><p>Real feedback from the doctors and hospitals who use it.</p></div></div>
+      <div class="head"><div><h2 id="feedback-title">What doctors, staff and hospitals say</h2><p>Real feedback from the people who use it, shown only with their permission.</p></div></div>
       <div class="two">
         <div class="panel" id="reviews"></div>
         <form class="panel" id="feedbackForm" novalidate>
           <h3>Share your feedback</h3>
-          <p>Tried the demo or already using it? Your message opens in WhatsApp, ready to send to us.</p>
+          <p>Tried the demo or already using it? Tell us what works and what we should improve. We read every message.</p>
           <div class="row2">
             <label for="fbName">Your name<input class="field" id="fbName" autocomplete="name" required></label>
+            <label for="fbRole">You are<select class="field" id="fbRole"><option value="Doctor">Doctor</option><option value="Staff">Staff (reception, nurse, lab, pharmacy)</option><option value="Hospital or clinic owner">Hospital or clinic owner</option><option value="Other">Other</option></select></label>
+          </div>
+          <div class="row2">
             <label for="fbPlace">Hospital or clinic<input class="field" id="fbPlace" autocomplete="organization"></label>
+            <label for="fbPhone">Mobile (optional, never shown)<input class="field" id="fbPhone" type="tel" inputmode="numeric" autocomplete="tel"></label>
           </div>
           <div>
             <span style="font-weight:700;font-size:14px" id="ratingLabel">Rating</span>
             <div class="stars" role="radiogroup" aria-labelledby="ratingLabel" id="stars"></div>
           </div>
           <label for="fbText">Your feedback<textarea class="field" id="fbText" required></textarea></label>
+          <label class="check" for="fbConsent"><input type="checkbox" id="fbConsent"><span>Tenvura may show my feedback with my name, role and hospital on this website.</span></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="err" id="fbError" role="alert"></div>
-          <button class="btn btn-sky" type="submit" style="justify-self:start"><svg class="icon"><use href="#i-chat"/></svg>Send feedback on WhatsApp</button>
+          <button class="btn btn-sky" type="submit" style="justify-self:start"><svg class="icon"><use href="#i-chat"/></svg>Send feedback</button>
         </form>
       </div>
     </div>

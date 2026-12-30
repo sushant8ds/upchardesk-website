@@ -1582,3 +1582,63 @@
     html.js .tip { rotate: none; }
     html.js .h-editions.stack .h-edition { scale: none; } html.js .h-editions.stack .h-edition::after { display: none; }
   }
+
+/* =====================================================================================
+   Website inbox (2026-12-30): feedback cards on the home and About pages, the feedback
+   form's extras and the message shown once a form is sent
+   ===================================================================================== */
+.says { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 370px)); justify-content: center; gap: 20px; align-items: stretch; }
+.say { position: relative; margin: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 28px; border-radius: 22px;
+       background: #f6f8fc; border: 1px solid var(--line); transition: transform .35s var(--ease), box-shadow .35s; }
+.say:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.say::after { content: "\201C"; position: absolute; top: 14px; right: 24px; font: 800 76px/1 var(--font-head, inherit); color: rgba(36, 87, 245, .12); pointer-events: none; }
+.say-stars { color: var(--amber); font-size: 17px; letter-spacing: 3px; line-height: 1; }
+.say-stars .off { color: #d5dae4; }
+.say blockquote { margin: 0; }
+.say blockquote p { margin: 0; color: var(--ink-900); font-size: 16.5px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere;
+                    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; }
+.say figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); min-width: 0; }
+.say-av { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
+          background: linear-gradient(135deg, var(--blue), var(--teal)); }
+.say-who { display: grid; gap: 2px; min-width: 0; }
+.say-who b { color: var(--ink-900); font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.say-meta { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+#says .h-head a, .says-block > p a { white-space: nowrap; }
+/* Phones: a swipeable strip starts at the first card (centring would push it beyond reach) */
+@media (max-width: 640px) { .say { padding: 22px; } .says.swipe { justify-content: flex-start; } .says.swipe > .say { min-height: 100%; } }
+
+/* About page: the same feedback as a plain list inside its panel */
+#reviews .says { grid-template-columns: 1fr; justify-content: stretch; gap: 0; }
+.says-block { margin: 34px 0; }
+.says-block .says { justify-content: start; margin-top: 18px; }
+#reviews .say { background: none; border: 0; border-radius: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
+#reviews .say:first-child { padding-top: 0; }
+#reviews .say:last-child { border-bottom: 0; padding-bottom: 0; }
+#reviews .say:hover { transform: none; box-shadow: none; }
+#reviews .say::after { display: none; }
+#reviews .say blockquote p { display: block; -webkit-line-clamp: unset; }
+#reviews .say figcaption { border-top: 0; padding-top: 0; }
+.says-more { justify-self: start; }
+.says-wait { display: grid; gap: 12px; }
+.says-wait i { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #eef1f7 25%, #f8f9fc 50%, #eef1f7 75%); background-size: 200% 100%; animation: says-wait 1.2s linear infinite; }
+.says-wait i:nth-of-type(3) { width: 82%; }
+.says-wait i:nth-of-type(4) { width: 56%; }
+@keyframes says-wait { to { background-position: -200% 0; } }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* The feedback form's extras */
+label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14.5px; line-height: 1.5; color: var(--muted); cursor: pointer; }
+label.check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--blue); cursor: pointer; }
+.hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* Once a form is sent */
+.err.sent { color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: 12px; background: #ecfdf5; border: 1px solid #b7ebd3; font-size: 14.5px; }
+.err.sent .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #10b981; color: #fff; font-size: 13px; font-weight: 800; }
+.err.sent .sent-text { display: grid; gap: 2px; flex: 1 1 200px; }
+.err.sent .sent-text span { color: var(--muted); }
+form[aria-busy="true"] button[type="submit"] { opacity: .75; cursor: progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  .says-wait i { animation: none; }
+  .say:hover { transform: none; }
+}

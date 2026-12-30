@@ -25,6 +25,8 @@
   const PATTERNS = [
     [/^Watch (\d+:\d\d)$/, m => `देखें ${m[1]}`],
     [/^Enlarge: (.+)$/, m => `बड़ा करें: ${lookup(m[1]) || m[1]}`],
+    [/^Rated ([1-5]) out of 5$/, m => `5 में से ${m[1]} स्टार`],
+    [/^Show all (\d+)$/, m => `सभी ${m[1]} देखें`],
     [/^We couldn't find "(.+)"\. Ask us on WhatsApp, we may already do it\.$/, m => `"${m[1]}" नहीं मिला। WhatsApp पर पूछिए, हो सकता है हम यह पहले से करते हों।`]
   ];
   // Pages with a real Hindi version (/hi/...) link to it with <link rel="alternate" hreflang="hi-IN">.
@@ -84,7 +86,7 @@
       document.head.appendChild(f);
     }
     if (window.TENVURA_HI) { DICT = window.TENVURA_HI; done(); return; }
-    const s = document.createElement("script"); s.src = "/assets/i18n-hi.js?v=3";
+    const s = document.createElement("script"); s.src = "/assets/i18n-hi.js?v=4";
     s.onload = () => { DICT = window.TENVURA_HI || {}; done(); };
     s.onerror = () => done(new Error("load"));
     document.head.appendChild(s);
