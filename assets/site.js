@@ -341,19 +341,19 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 }
 
-// Sections rise in as they come into view
-{
-  const items = document.querySelectorAll("[data-reveal]");
-  if (items.length) {
-    if (calm || !("IntersectionObserver" in window)) items.forEach(el => el.classList.add("in"));
-    else {
-      const seen = new IntersectionObserver(entries => {
-        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-      items.forEach(el => seen.observe(el));
+// Blocks rise in as they come into view, and again every time they come back: scrolling down they
+// come up from below, scrolling back up they come down from above. (The blocks are picked further down.)
+const revealer = (() => {
+  if (calm || !("IntersectionObserver" in window)) return { watch: els => els.forEach(el => el.classList.add("in")) };
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const el = e.target;
+      if (e.isIntersecting) el.classList.add("in");
+      else { el.classList.remove("in"); el.dataset.from = e.boundingClientRect.top < 0 ? "above" : "below"; }
     }
-  }
-}
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+  return { watch: els => els.forEach(el => io.observe(el)) };
+})();
 
 // Home hero: the product screenshot starts tilted back and flattens as the page scrolls
 if ($("heroFrame") && !calm) {
@@ -370,24 +370,30 @@ if ($("heroFrame") && !calm) {
   addEventListener("resize", update); update();
 }
 
-// Numbers count up once, when they come into view ("1,200+" keeps its comma and plus)
+// Numbers count up each time they come into view ("1,200+" keeps its comma and plus)
 if ($("stats") && !calm && "IntersectionObserver" in window) {
   const nums = [...$("stats").querySelectorAll(".stat b")].map(b => {
     const m = b.textContent.trim().match(/^([^\d]*)([\d,]+)(.*)$/);
     return m ? { b, pre: m[1], n: Number(m[2].replace(/,/g, "")), post: m[3], comma: m[2].includes(",") } : null;
   }).filter(Boolean);
   const fmt = (x, comma) => comma ? Math.round(x).toLocaleString("en-IN") : String(Math.round(x));
-  const run = () => {
-    const t0 = performance.now(), dur = 1400;
+  let run = 0;
+  const count = () => {
+    const t0 = performance.now(), dur = 1400, me = ++run;
     const step = now => {
+      if (me !== run) return;
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       for (const x of nums) x.b.textContent = x.pre + fmt(x.n * e, x.comma) + x.post;
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
-  const watch = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { watch.disconnect(); run(); } }, { threshold: 0.4 });
-  watch.observe($("stats"));
+  let shown = false;
+  new IntersectionObserver(es => {
+    const e = es[es.length - 1];
+    if (e.intersectionRatio >= 0.3 && !shown) { shown = true; count(); }
+    else if (!e.isIntersecting && shown) { shown = false; run++; for (const x of nums) x.b.textContent = x.pre + "0" + x.post; }   // fully off screen: ready to count again
+  }, { threshold: [0, 0.3] }).observe($("stats"));
 }
 
 // Home screens tour: tabs, moving on by themselves every 6 seconds while in view, until someone picks one
@@ -429,6 +435,42 @@ if ($("tour")) {
   document.documentElement.classList.add("js");
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // Phones: some card rows become swipeable strips (layout in site.css). On a phone the strip rises in
+  // as one block, and each card fades a little the further it sits from the front.
+  const phone = matchMedia("(max-width: 640px)");
+  document.querySelectorAll(".h-bento, .values, .screens").forEach(row => {
+    if (row.children.length < 2) return;
+    row.classList.add("swipe");
+    const bar = document.createElement("div"); bar.className = "swipe-bar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
+    row.after(bar);
+    const title = row.closest("section") && row.closest("section").querySelector("h2[id]");
+    const keys = () => {               // a strip that scrolls sideways must be reachable with the keyboard
+      if (phone.matches) { row.tabIndex = 0; row.setAttribute("role", "region"); if (title) row.setAttribute("aria-labelledby", title.id); }
+      else { row.removeAttribute("tabindex"); row.removeAttribute("role"); row.removeAttribute("aria-labelledby"); }
+    };
+    let queued = false;
+    const settle = () => {
+      queued = false;
+      if (!phone.matches) return;
+      const box = row.getBoundingClientRect(), front = box.left + parseFloat(getComputedStyle(row).paddingLeft);
+      for (const card of row.children) {
+        const c = card.getBoundingClientRect();
+        if (!calm) card.style.setProperty("--far", Math.min(1, Math.abs(c.left - front) / (c.width || 1)).toFixed(3));
+      }
+      const room = row.scrollWidth - row.clientWidth, w = row.clientWidth / row.scrollWidth;
+      bar.style.setProperty("--w", (w * 100).toFixed(1) + "%");
+      bar.style.setProperty("--x", (room > 0 ? row.scrollLeft / room * (1 - w) * 100 : 0).toFixed(1) + "%");
+    };
+    row.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(settle); } }, { passive: true });
+    addEventListener("resize", settle);
+    phone.addEventListener("change", () => { keys(); settle(); });
+    keys(); settle();
+    if (phone.matches) {
+      row.querySelectorAll(":scope > [data-reveal]").forEach(c => c.removeAttribute("data-reveal"));
+      if (!row.closest("[data-reveal]")) row.dataset.reveal = "up";
+    }
+  });
+
   // Sections rise in as they scroll into view. Only blocks below the first screen are picked,
   // so nothing that is already showing blinks. The home page marks its own (data-reveal).
   if (!calm && "IntersectionObserver" in window) {
@@ -436,31 +478,74 @@ if ($("tour")) {
       [".section .head, .cta-band .wrap > *", "up"],
       [".feature, .value, .incl > div, .flow-week, .examples > div, .post-card, .try-col, .screens > *, .member, .edition, .why > div, .faq details, .contact-list > *, .seal", "up", true],
       [".article > h2, .article > p, .article > ul, .article > ol, .article > .faq, .article > .cta, .article > .related", "up"],
-      [".article .shot, .sol-shots, .calc, .gd, table.addons, .flow", "zoom"],
+      ["table.addons, .flow, .calc", "zoom"],
       [".two > :first-child", "left"], [".two > :last-child", "right"]
     ];
-    const below = innerHeight * 0.92, picked = [];
+    const below = innerHeight * 0.92;
     for (const [sel, kind, stagger] of GROUPS) {
       const count = new Map();
       document.querySelectorAll(sel).forEach(el => {
         if (el.closest(".page-hero, [data-reveal]") || el.querySelector("[data-reveal]")) return;
+        if (phone.matches && el.parentElement.classList.contains("swipe")) return;
         const r = el.getBoundingClientRect();
         if (!r.height || r.top < below) return;
-        el.dataset.reveal = kind; el.dataset.auto = "";
+        el.dataset.reveal = kind;
         if (stagger) { const n = count.get(el.parentElement) || 0; count.set(el.parentElement, n + 1); el.style.setProperty("--d", Math.min(n, 5)); }
-        picked.push(el);
       });
     }
-    const seen = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target; seen.unobserve(el); el.classList.add("in");
-        // Once it has arrived, hand the block back to its own hover effects
-        setTimeout(() => { el.removeAttribute("data-reveal"); el.removeAttribute("data-auto"); el.classList.remove("in"); el.style.removeProperty("--d"); },
-                   1400 + (parseFloat(el.style.getPropertyValue("--d")) || 0) * 90);
+  }
+  revealer.watch([...document.querySelectorAll("[data-reveal]")]);
+
+  // Motion that follows the scroll, both ways (the effects themselves are in site.css, step 4).
+  // Each marked block near the screen gets --in, --out and --mid, worked out once per frame.
+  if (!calm && "IntersectionObserver" in window) {
+    const marked = new Set();
+    const mark = (sel, cls) => document.querySelectorAll(sel).forEach(el => { el.classList.add(cls); marked.add(el); });
+    // Headings on dark backgrounds fill from faint white to white (read their colour before it turns see-through)
+    const heads = ".h-head h2, .head h2, .h-proof h2, .h-price-copy h2, .h-cta h2, .cta-band h2, .article > h2";
+    document.querySelectorAll(heads).forEach(h => {
+      const m = getComputedStyle(h).color.match(/\d+(\.\d+)?/g);
+      if (m && (+m[0] + +m[1] + +m[2]) / 3 > 160) h.classList.add("on-dark");
+    });
+    mark(heads, "fill");
+    mark(".h-screens, .article .shot, .sol-shots, .gd", "grow");
+    mark(".h-proof", "expand");
+    mark(".h-cta, .cta-band .wrap", "zoomin");
+    mark(".h-price-card", "tip");
+    mark(".h-hero-copy, .page-hero .ph-copy", "drift");
+    mark(".page-hero .ph-side, .page-hero .ph-shot, .page-hero .ph-brand", "rise");
+    mark(".h-stage, .h-marquee", "follow");
+    mark(".h-editions", "stack");
+
+    const near = new Set();
+    const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    const put = (el, k, v) => { const t = v.toFixed(3); if (el["_" + k] !== t) { el["_" + k] = t; el.style.setProperty("--" + k, t); } };
+    let queued = false;
+    const frame = () => {
+      queued = false;
+      const vh = innerHeight;
+      for (const el of near) {
+        const r = el.getBoundingClientRect();
+        put(el, "in", clamp((vh * 0.95 - r.top) / (vh * 0.5)));
+        put(el, "out", clamp(-r.top / (r.height || 1)));
+        put(el, "mid", Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2))));
+        if (el.classList.contains("stack")) {        // how far each card is covered by the next one
+          const cards = [...el.children];
+          cards.forEach((c, i) => {
+            const next = cards[i + 1];
+            if (!next) return put(c, "cover", 0);
+            const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+            put(c, "cover", clamp(1 - (b.top - a.top) / (a.height || 1)));
+          });
+        }
       }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    picked.forEach(el => seen.observe(el));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+    const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); queue(); },
+                                        { rootMargin: "25% 0px 25% 0px" });
+    marked.forEach(el => io.observe(el));
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
   }
 
   // Page top: the card beside the text leans towards the mouse, and a soft glow follows it
