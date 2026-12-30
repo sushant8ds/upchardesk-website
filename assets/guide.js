@@ -168,7 +168,7 @@
         spot = $("gdSpot"), guide = $("gdGuide"), asha = $("gdAsha"), bubble = $("gdBubble"), lineEl = $("gdLine"),
         caption = $("gdCaption"), ffEl = $("gdFF"), pausedEl = $("gdPaused"), card = $("gdCard"), flashEl = $("gdFlash"),
         poster = $("gdPoster"), endEl = $("gdEnd"), track = $("gdTrack"), timeEl = $("gdTime"), playBtn = $("gdPlay"),
-        speedBtn = $("gdSpeed"), voiceBtn = $("gdVoice"), toast = $("gdToast"), live = $("gdLive");
+        speedBtn = $("gdSpeed"), voiceBtn = $("gdVoice"), toast = $("gdToast"), live = $("gdLive"), unmuteBtn = $("gdUnmute");
 
   /* ---------- Asha (drawn here so the page stays light) ---------- */
   asha.innerHTML = `<svg class="asha-svg" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
@@ -458,33 +458,42 @@
     if (start < text.length) out.push([start, text.length]);
     return out.map(([a, b]) => ({ text: text.slice(a, b), at: base + a })).filter(x => x.text.trim());
   }
-  let voiceFailed = false, waitingForTap = false, unlockedAt = -1e9;
-  // Browsers let a page speak only after the visitor has clicked or tapped on it. Until then Asha
-  // shows captions, and the voice button asks for a tap; the first tap anywhere starts her voice.
-  const mayTalk = () => !(navigator.userActivation && !navigator.userActivation.hasBeenActive);
+  // Phones and browsers let a page make sound only after the visitor has tapped or clicked on it.
+  // A tap counts when the finger lifts (not when it lands), and Safari has no way to ask whether it
+  // has happened, so the page keeps its own note of the first tap or key press that counted.
+  let voiceFailed = false, waitingForTap = false, unlockedAt = -1e9, tapped = false, blocked = false, primed = false, misses = 0, heard = false;
+  const activation = navigator.userActivation || null;
+  const mayTalk = () => !blocked && (tapped || !!(activation && activation.hasBeenActive));
   function voiceLabel() {
     voiceBtn.setAttribute("aria-pressed", String(voiceOn));
     voiceBtn.querySelector("span").textContent = t(!voiceOn ? "Voice off" : waitingForTap ? "Tap for sound" : "Voice on");
     voiceBtn.classList.toggle("gd-nudge", voiceOn && waitingForTap);
+    if (unmuteBtn) { unmuteBtn.querySelector("span").textContent = t("Tap for sound"); unmuteBtn.hidden = !(voiceOn && waitingForTap && playing); }
   }
-  function askForTap() { if (!waitingForTap) { waitingForTap = true; voiceLabel(); } }
-  function speak(s, from) {
+  function askForTap() { waitingForTap = true; voiceLabel(); }
+  function speak(s, from, now) {
     if (!synth || !voiceOn || voiceFailed) return false;
     if (!mayTalk()) { askForTap(); return false; }
     const lang = isHi() ? "hi" : "en", v = pickVoice(lang);
-    if (!v) {
+    if (!v && voices.length) {           // with no list at all yet, the browser is left to pick its own voice for the language
       notice(t(lang === "hi" ? "This device has no Hindi voice. The captions stay on." : "This device has no voice. The captions stay on."));
       return false;
     }
     const id = {}, list = pieces(s.text.slice(from), from), rate = { 1: 1, 1.5: 1.3, 2: 1.6 }[speed] || 1;
+    if (!list.length) return false;
     let k = 0, tries = 0;
-    s.utter = id; s.started = false;
-    synth.cancel();
+    s.utter = id; s.started = false; s.t0 = 0;
     const sayPiece = () => {
       if (s.utter !== id) return;
       const piece = list[k], u = new SpeechSynthesisUtterance(piece.text);
-      u.voice = v; u.lang = v.lang; u.pitch = 1.06; u.rate = rate;
-      u.onstart = () => { if (s.utter === id) s.started = true; };
+      if (v) u.voice = v;
+      u.lang = v ? v.lang.replace("_", "-") : lang === "hi" ? "hi-IN" : "en-IN";
+      u.pitch = 1.06; u.rate = rate;
+      u.onstart = () => {
+        if (s.utter !== id) return;
+        if (!s.started) { s.started = true; s.t0 = performance.now(); }
+        heard = true;
+      };
       u.onboundary = e => {
         if (s.utter !== id || (e.name && e.name !== "word")) return;
         s.charPos = piece.at + e.charIndex;
@@ -496,37 +505,45 @@
         s.charPos = piece.at + piece.text.length;
         let n = 0; while (n < s.starts.length && s.starts[n] < s.charPos) n++;
         lightWords(s, n);
-        if (++k < list.length) sayPiece();
-        else { s.done = true; s.utter = null; lightWords(s, s.spans.length); talk(false); }
+        if (++k < list.length) { sayPiece(); return; }
+        // A voice that "finishes" far too soon said nothing (an English voice handed Hindi words does this)
+        const spoke = s.t0 ? performance.now() - s.t0 : 0, expected = (s.text.length - from) / 15 * 1000 / rate;
+        if (expected > 2500 && spoke < expected * 0.3) { missLine(s); return; }
+        s.done = true; s.utter = null; misses = 0; lightWords(s, s.spans.length); talk(false);
       };
       u.onerror = e => {
         if (s.utter !== id || e.error === "interrupted" || e.error === "canceled") return;
-        if (e.error === "not-allowed") { s.utter = null; s.voice = false; synth.cancel(); askForTap(); return; }
-        giveUp(s);
+        if (e.error === "not-allowed") { s.utter = null; s.voice = false; tapped = false; blocked = true; synth.cancel(); askForTap(); return; }
+        missLine(s);
       };
       s.keep = u;                                   // held, or some browsers drop it half-way
       synth.speak(u);
     };
-    // Starting straight after cancel() is where some browsers skip the line, so wait a moment,
-    // and if it still hasn't started, try once more, then carry on with captions only.
+    // A line said straight after another was stopped is sometimes dropped, so if it hasn't started
+    // after a moment it is said once more. Voices fetched from the internet can be slow on a phone,
+    // so the second try gets longer before the line carries on as captions.
     const begin = () => {
       if (s.utter !== id) return;
       if (synth.paused) synth.resume();
       sayPiece();
       setTimeout(() => {
         if (s.utter !== id || s.started || s.done) return;
-        if (++tries < 2) { synth.cancel(); setTimeout(begin, 250); }
-        else giveUp(s);
-      }, 2500);
+        if (++tries < 2) { synth.cancel(); setTimeout(begin, 300); }
+        else missLine(s);
+      }, tries ? 8000 : 2500);
     };
-    setTimeout(begin, 150);
+    if (now && !synth.speaking && !synth.pending) begin();     // inside a tap: start at once (an iPhone needs this)
+    else { synth.cancel(); setTimeout(begin, 150); }
     return true;
   }
-  // The voice didn't start: the line goes on as captions, and the rest of the demo stays silent
-  function giveUp(s) {
+  // This line's voice didn't come: it carries on as captions, timed from now. After two lines in a
+  // row without a voice, Asha stays quiet (captions only) until the voice button is pressed again.
+  function missLine(s) {
     s.utter = null; s.voice = false; s.fresh = false;
     synth.cancel();
-    if (!voiceFailed) {
+    if (s === say) { bt = 0; if (playing) talk(true); }
+    if (!heard && !activation && !misses) { misses = 1; tapped = false; blocked = true; askForTap(); return; }   // Safari: that tap may not have counted
+    if (++misses >= 2 && !voiceFailed) {
       voiceFailed = true;
       notice(t(isHi() ? "This device's Hindi voice isn't answering. The captions stay on." : "This device's voice isn't answering. The captions stay on."));
     }
@@ -629,6 +646,7 @@
     playBtn.innerHTML = playing ? ICON.pause : ICON.play;
     playBtn.setAttribute("aria-label", t(playing ? "Pause" : "Play"));
     root.classList.toggle("gd-playing", playing);
+    voiceLabel();
   }
   function start(at) {
     started = true; ended = false; playing = true;
@@ -687,22 +705,34 @@
     if (b && say && say.voice && !say.done && playing) say.voice = speak(say, wordStart(say, say.charPos));
     renderProgress();
   });
-  // The first tap or key press anywhere on the page lets Asha talk: she picks up from the word she is on
-  const unlock = () => {
-    if (!waitingForTap) return;
-    waitingForTap = false; unlockedAt = performance.now(); voiceLabel();
-    if (voiceOn && playing && say && !say.done && !say.voice && !say.fresh) {
-      say.voice = speak(say, say.starts[Math.min(say.lit, say.spans.length - 1)] || 0);
-      if (say.voice) talk(true);
+  // The first tap or key press that counts lets Asha talk: she picks up from the word she is on.
+  // Every part of a tap is listened to, because browsers count different parts (the lift, on phones).
+  // Safari can't be asked, so only the parts of a tap it counts are used there: the lift, the click, a key
+  const COUNTS = new Set(["touchend", "click", "keydown"]);
+  function onGesture(e) {
+    if (activation ? !activation.hasBeenActive : !COUNTS.has(e.type)) return;   // this part of the tap doesn't count (yet)
+    if (e.type === "keydown" && e.key === "Escape") return;
+    tapped = true; blocked = false;
+    if (!synth || !voiceOn) return;
+    if (waitingForTap) {
+      waitingForTap = false; unlockedAt = performance.now(); voiceLabel();
+      if (playing && say && !say.done && !say.voice && !say.fresh) {
+        say.voice = speak(say, say.starts[Math.min(say.lit, say.spans.length - 1)] || 0, true);
+        if (say.voice) { talk(true); primed = true; return; }
+      }
     }
-  };
-  document.addEventListener("pointerdown", unlock, true);
-  document.addEventListener("keydown", unlock, true);
+    // An iPhone lets a page speak only if its first sound starts inside a tap: a silent one is enough
+    if (!primed && !synth.speaking && !synth.pending) {
+      primed = true;
+      try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (err) { /* no voice at all */ }
+    }
+  }
+  ["pointerdown", "pointerup", "touchend", "mousedown", "click", "keydown"].forEach(n => document.addEventListener(n, onGesture, true));
   voiceBtn.addEventListener("click", () => {
     if (!synth) { notice(t("This device has no voice. The captions stay on.")); return; }
     if (performance.now() - unlockedAt < 1000) return;     // that tap was the one that turned the sound on
     voiceOn = !voiceOn;
-    if (voiceOn) voiceFailed = false; else waitingForTap = false;
+    if (voiceOn) { voiceFailed = false; misses = 0; } else waitingForTap = false;
     voiceLabel();
     if (voiceOn) notice(t("Asha speaks with your device's own computer voice."));
     if (!say || say.done) return;
@@ -744,7 +774,7 @@
   function relabel() {
     buildChapters(); renderProgress(); setPlayUI(); voiceLabel();
     if (!started) { say = setLine(isHi() ? HELLO.hi : HELLO.say); lightWords(say, say.spans.length); }
-    else if (say && i >= 0 && BEATS[i].say) { const b = BEATS[i]; say = setLine(isHi() && b.hi ? b.hi : b.say); lightWords(say, say.spans.length); say.done = true; }
+    else if (say && i >= 0 && BEATS[i].say) { stopVoice(); const b = BEATS[i]; say = setLine(isHi() && b.hi ? b.hi : b.say); lightWords(say, say.spans.length); say.done = true; }
   }
   new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
@@ -754,6 +784,50 @@
   relabel();
   showBubble();
   wave(true);
+
+  /* ---------- Voice check: /demo/?voicecheck lists this device's voices and tries them ----------
+     For finding out why a phone stays silent: open the link on it and look (or send a screenshot). */
+  if (/[?&]voicecheck\b/.test(location.search)) {
+    const box = document.createElement("section");
+    box.className = "gd-vcheck"; box.setAttribute("translate", "no");
+    box.innerHTML = '<h3>Voice check</h3><p class="vc-ua"></p><div class="vc-btns"><button type="button" class="btn btn-sky" data-l="hi">Try the Hindi voice</button>' +
+      '<button type="button" class="btn btn-line" data-l="en">Try the English voice</button></div><pre class="vc-log"></pre>' +
+      '<table><thead><tr><th>Voice</th><th>Language</th><th>Where</th></tr></thead><tbody></tbody></table>';
+    player.after(box);
+    const out = box.querySelector(".vc-log"), rows = box.querySelector("tbody");
+    const log = m => { out.textContent += m + "\n"; };
+    box.querySelector(".vc-ua").textContent = navigator.userAgent;
+    const fill = () => {
+      rows.textContent = "";
+      const rank = v => /^hi/i.test(v.lang) ? 0 : /^en.IN/i.test(v.lang) ? 1 : 2;
+      const mine = voices.filter(v => /^(hi|en)/i.test(v.lang)).sort((a, b) => rank(a) - rank(b) || a.lang.localeCompare(b.lang));
+      for (const v of mine) {
+        const tr = document.createElement("tr");
+        for (const x of [v.name, v.lang, v.localService ? "on the device" : "online"]) { const td = document.createElement("td"); td.textContent = x; tr.appendChild(td); }
+        rows.appendChild(tr);
+      }
+      const tr = document.createElement("tr"), td = document.createElement("td");
+      td.colSpan = 3; td.textContent = `${voices.length} voices in all, ${voices.filter(v => /^hi/i.test(v.lang)).length} Hindi.`;
+      tr.appendChild(td); rows.appendChild(tr);
+    };
+    if (synth) { fill(); if (synth.addEventListener) synth.addEventListener("voiceschanged", () => { loadVoices(); fill(); }); }
+    else log("This browser cannot speak at all.");
+    box.querySelectorAll("[data-l]").forEach(btn => btn.addEventListener("click", () => {
+      if (!synth) return;
+      if (playing) pause();
+      const l = btn.dataset.l, v = pickVoice(l), t0 = performance.now();
+      const u = new SpeechSynthesisUtterance(l === "hi" ? "नमस्ते, मैं आशा हूँ। क्या आप मुझे सुन पा रहे हैं?" : "Hello, I'm Asha. Can you hear me?");
+      if (v) u.voice = v;
+      u.lang = v ? v.lang.replace("_", "-") : l === "hi" ? "hi-IN" : "en-IN";
+      log(`${l === "hi" ? "Hindi" : "English"}: ${v ? `${v.name} (${v.lang}, ${v.localService ? "on the device" : "online"})` : `no voice found, trying the browser's own for ${u.lang}`}`);
+      let began = false;
+      u.onstart = () => { began = true; log(`  started after ${Math.round(performance.now() - t0)} ms`); };
+      u.onend = () => log(`  finished after ${Math.round(performance.now() - t0)} ms`);
+      u.onerror = e => { began = true; log(`  error: ${e.error}`); };
+      synth.speak(u);
+      setTimeout(() => { if (!began) log("  nothing yet after 6 seconds (press the button once more)"); }, 6000);
+    }));
+  }
 
   /* ---------- Live demo status: wakes the demo server so it opens faster ----------
      The live demo sleeps when nobody uses it. Asking it for any small file wakes it up; the

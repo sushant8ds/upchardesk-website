@@ -234,7 +234,29 @@ html[lang="hi"] .gd-compact .gd-caption::before { content: "आशा"; }
   .launch { padding: 18px; }
 }
 
+/* "Tap for sound": a clear button on the video while the browser is waiting for a tap before Asha may talk */
+.gd-unmute { position: absolute; z-index: 10; top: 14px; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 9px;
+             padding: 10px 18px 10px 14px; border-radius: 999px; border: 0; cursor: pointer; background: #fff; color: #0b1b3a;
+             font: 700 15px var(--font); box-shadow: 0 10px 30px -8px rgba(6, 15, 34, .55); animation: gdunmute 1.8s ease-in-out infinite; }
+.gd-unmute svg { width: 20px; height: 20px; color: var(--blue); }
+.gd-unmute[hidden] { display: none; }
+.gd-unmute:focus-visible { outline: 3px solid #7ff0e4; outline-offset: 3px; }
+@keyframes gdunmute { 0%, 100% { box-shadow: 0 10px 30px -8px rgba(6, 15, 34, .55), 0 0 0 0 rgba(255, 255, 255, .55); }
+                      50% { box-shadow: 0 10px 30px -8px rgba(6, 15, 34, .55), 0 0 0 10px rgba(255, 255, 255, 0); } }
+.gd-compact .gd-unmute { top: 8px; padding: 8px 14px 8px 11px; font-size: 13.5px; }
+.gd-compact .gd-unmute svg { width: 17px; height: 17px; }
+
+/* Voice check (/demo/?voicecheck): lists this device's voices and tries them */
+.gd-vcheck { max-width: 1160px; margin: 24px auto 0; padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: #fff; display: grid; gap: 12px; }
+.gd-vcheck h3 { font-family: var(--font-head); font-size: 20px; color: var(--ink-900); }
+.gd-vcheck .vc-ua { font-size: 12.5px; color: var(--muted); word-break: break-word; }
+.gd-vcheck .vc-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.gd-vcheck pre { margin: 0; min-height: 60px; padding: 12px; border-radius: 12px; background: #0b1b3a; color: #d8e2ff; font-size: 13px; white-space: pre-wrap; }
+.gd-vcheck table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+.gd-vcheck th, .gd-vcheck td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+
 @media (prefers-reduced-motion: reduce) {
+  .gd-unmute { animation: none; }
   .gd-cam, .gd-spot, .gd-device, .gd-guide { transition: none !important; }
   .a-body, .a-eyes, .gd-spot.on::after, .gd-start-ic::before, .launch-status i::after { animation: none !important; }
 }
