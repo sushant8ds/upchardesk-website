@@ -209,9 +209,9 @@ $("companyDetails").innerHTML = rows.length
   : `<dt>Status</dt><dd>Company registration in progress</dd><dt>Based in</dt><dd>${esc(CONFIG.city)}</dd>`;
 }
 
-// Star rating
-if ($("stars")) {
+// Star rating (kept outside the block below: the feedback form reads it when it is sent)
 let rating = 5;
+if ($("stars")) {
 const starsBox = $("stars");
 function drawStars() {
   starsBox.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${n === rating}" aria-label="${n} star${n > 1 ? "s" : ""}" class="${n <= rating ? "on" : ""}" data-star="${n}">★</button>`).join("");
