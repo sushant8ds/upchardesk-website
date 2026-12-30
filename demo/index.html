@@ -159,6 +159,8 @@
               <p>The same software, with a year of made-up patients. Log in as reception or as the owner.</p>
               <div class="gd-end-actions"><a class="btn btn-sky btn-lg" href="/demo/open/" target="_blank" rel="noopener">Open the live demo</a><button class="btn btn-line btn-lg" id="gdReplay" type="button">Watch again</button></div>
             </div>
+            <div class="gd-toast" id="gdToast" role="status" hidden></div>
+            <button class="gd-unmute" id="gdUnmute" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tap for sound</span></button>
           </div>
         </div>
         <p class="gd-caption" id="gdCaption" translate="no" aria-hidden="true"></p>
@@ -169,11 +171,12 @@
           <div class="gd-track" id="gdTrack" role="slider" tabindex="0" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
           <span class="gd-time" id="gdTime">0:00 / 3:00</span>
           <button class="gd-pill" id="gdSpeed" type="button" aria-label="Playback speed">1×</button>
+          <button class="gd-pill" id="gdVoice" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Voice on</span></button>
           <button class="gd-btn" id="gdFull" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="gd-sr" id="gdLive" aria-live="polite"></p>
       </div>
-      <p class="gd-note">Asha is a cartoon guide. The screens are real recordings of the demo software, sped up in places, and every patient and amount is made up.</p>
+      <p class="gd-note">Asha is a cartoon guide. The screens are real recordings of the demo software, sped up in places, and every patient and amount is made up. Her voice is your device's own computer voice. It starts after your first tap or click, and the Voice button turns it off.</p>
     </div>
   </section>
 
